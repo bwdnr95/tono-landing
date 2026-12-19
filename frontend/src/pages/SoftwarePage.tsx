@@ -153,7 +153,7 @@ function SoftwareIntro() {
               >
                 <img
                   data-key="lock"
-                  src="/media/tech-23c4b379.jpeg"
+                  src="/media/tech-fe9cc104.jpeg"
                   alt="도어락에 등록한 비밀번호의 사용 가능 시간과 동기화 결과"
                   width="1160"
                   height="962"
@@ -480,7 +480,7 @@ function DailyWorkflow() {
                     loading="lazy"
                     alt="도어락 등록 결과"
                     data-proof="door67"
-                    src="/media/tech-23c4b379.jpeg"
+                    src="/media/tech-fe9cc104.jpeg"
                     width="1160"
                     height="962"
                     decoding="async"
@@ -1195,7 +1195,7 @@ function FeatureGuide() {
             <div className="snap60">
               <button type="button" data-viewer="synced" aria-label="도어락 크게 보기" className="big60">
                 <img
-                  src="/media/tech-47554e3d.jpeg"
+                  src="/media/tech-21cd8d4a.jpeg"
                   alt="토노 도어락 화면 예시"
                   loading="lazy"
                   width="1160"

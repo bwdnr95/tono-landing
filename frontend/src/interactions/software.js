@@ -37,12 +37,12 @@ const shots = {
   synced: [
     '도어락',
     '비밀번호 등록 결과와 사용 가능 시간, 실제 출입 여부를 구분합니다.',
-    '/media/tech-47554e3d.jpeg',
+    '/media/tech-21cd8d4a.jpeg',
   ],
   failed: [
     '등록 실패',
     '도어락에 비밀번호가 등록되지 않았을 수 있습니다. 재등록하거나 현장에서 확인합니다.',
-    '/media/tech-57c24e2a.jpeg',
+    '/media/tech-3fee5fa1.jpeg',
   ],
   kiosk: ['키오스크', '키오스크에서 이용할 언어를 고르고 입실을 시작합니다.', '/media/tech-70e0668e.jpeg'],
   find: ['예약 찾기', '이름 또는 예약 번호로 예약 내역을 찾는 단계입니다.', '/media/tech-aff1d61c.jpeg'],
