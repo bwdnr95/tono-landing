@@ -11,7 +11,7 @@
     --edge: max(5.6vw, 20px);
     --gap: clamp(20px, 3vw, 48px);
     --body: clamp(17px, 1.32vw, 21px);
-    font-family: P, 'Malgun Gothic', sans-serif;
+    font-family: P, PFull, 'Malgun Gothic', sans-serif;
     word-break: keep-all;
     overflow-wrap: anywhere;
     -webkit-text-size-adjust: 100%;

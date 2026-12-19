@@ -31,15 +31,35 @@ export default function Footer({ page }: { page: Page }) {
           </a>
         </div>
         <address className="business-info">
-          <span>토노오퍼레이션 · 제주특별자치도 서귀포시 동홍북로 27-11 3층</span>
-          <a href="tel:0647639500">064-763-9500</a>
-          <a href="mailto:contact@tono-operation.com">contact@tono-operation.com</a>
-          <a href="https://pf.kakao.com/_XWJxkn/chat" target="_blank" rel="noopener noreferrer">
-            카카오톡 상담 ↗
-          </a>
+          <div>
+            <div className="business-row">
+              <strong>토노오퍼레이션</strong>
+              <span>대표자 : 문병욱</span>
+              <span>사업자등록번호 625-49-00981</span>
+            </div>
+            <div>제주특별자치도 서귀포시 동홍북로 27-11, 3층</div>
+          </div>
+          <div>
+            <div className="business-row">
+              <a href="tel:0647639500">064-763-9500</a>
+              <a href="mailto:contact@tono-operation.com">contact@tono-operation.com</a>
+            </div>
+            <div className="business-row">
+              <a href="https://pf.kakao.com/_XWJxkn/chat" target="_blank" rel="noopener noreferrer">
+                카카오톡 상담 ↗
+              </a>
+              <a
+                href="https://www.instagram.com/tono_operation/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                인스타그램 ↗
+              </a>
+            </div>
+          </div>
         </address>
         <div className="baseline">
-          <span>© TONO OPERATION</span>
+          <span>© 2027 TÓNO OPERATION. All rights reserved.</span>
           <a href="https://stay.tono-operation.com/" target="_blank" rel="noopener noreferrer">
             여행자를 위한 숙소 예약　TONO STAY ↗
           </a>
