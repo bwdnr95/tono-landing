@@ -6,7 +6,8 @@ const organisation = {
   '@id': origin + '/#organization',
   '@type': 'Organization',
   name: '토노오퍼레이션',
-  alternateName: 'TONO OPERATION',
+  alternateName: ['TONO OPERATION', 'TÓNO OPERATION'],
+  slogan: '좋은 환대를 우연에 맡기지 않습니다.',
   url: origin + '/',
   logo: origin + '/media/tono-logo.png',
   telephone: '+82-64-763-9500',
@@ -18,7 +19,7 @@ const organisation = {
     addressRegion: '제주특별자치도',
     addressCountry: 'KR',
   },
-  description: '제주·부산을 기반으로 숙박 자산을 운영하고 숙소 운영 프로그램 TONO를 개발합니다.',
+  description: '제주 호텔 현장에서 출발한 토노오퍼레이션은 제주·부산을 중심으로 숙소 위탁운영을 맡고, 중소 숙소에도 전문 운영 체계를 제공하기 위해 숙소 운영 프로그램 TONO를 직접 개발합니다.',
 }
 const website = {
   '@type': 'WebSite',

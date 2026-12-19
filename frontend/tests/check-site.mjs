@@ -107,6 +107,13 @@ for (const [path, html] of data) checkScale(path, html)
 for (const anchor of ['pain', 'solution', 'service', 'about', 'contact']) {
   assert.equal(data.get('/').split(' id="' + anchor + '"').length, 2, 'legacy home link #' + anchor)
 }
+for (const path of ['/', '/about']) {
+  const body = data.get(path).split('<main>')[1].split('</main>')[0]
+  assert(body.includes('7년간 제주에서 1,000객실 이상'), path + ' missing team experience')
+  assert(body.includes('작은 숙소에도') || body.includes('작은 숙소에서도'))
+  assert(!body.includes('169객실') && !body.includes('80.7%'))
+}
+assert(data.get('/about').includes('왜 중·소규모 숙소에는 없는가?'))
 assert.equal(titles.size, pages.length)
 assert.equal(descriptions.size, pages.length)
 if (existsSync('dist-review')) {
