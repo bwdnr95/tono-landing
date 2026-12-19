@@ -24,12 +24,34 @@
 .business-info {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 22px;
+  justify-content: space-between;
+  gap: 22px 32px;
   font-size: 14px;
   font-style: normal;
   color: #565a60;
   margin: 32px 0 0;
   letter-spacing: -0.025em;
+}
+.business-info > div {
+  display: grid;
+  gap: 6px;
+}
+.business-info strong {
+  font-weight: 640;
+  color: var(--ink);
+}
+.business-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+}
+.business-row > * {
+  white-space: nowrap;
+}
+@media (min-width: 920px) {
+  .business-info > div:last-child .business-row {
+    justify-content: flex-end;
+  }
 }
 .business-info a:hover,
 .history-note a:hover {
@@ -62,11 +84,18 @@
 }
 @media (max-width: 740px) {
   .business-info {
-    font-size: 12px;
-    gap: 7px 13px;
+    font-size: 13px;
   }
-  .business-info span {
-    width: 100%;
+  .business-row {
+    column-gap: 14px;
+  }
+  .business-row span:last-child {
+    flex-basis: 100%;
+  }
+  .business-info a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -41,6 +41,10 @@ let count = 0
 for (const [p, html] of data) {
   const test = (value, label) => assert(value, p + ' ' + label)
   const url = host + p
+  const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0]
+  test(footer?.includes('대표자 : 문병욱') && footer.includes('625-49-00981'), 'business details')
+  test(footer?.includes('© 2027 TÓNO OPERATION. All rights reserved.'), 'copyright')
+  test(footer?.includes('https://www.instagram.com/tono_operation/'), 'Instagram link')
   test(
     html.includes('data-preview="false"') &&
       html.includes('content="index,follow,max-image-preview:large"') &&

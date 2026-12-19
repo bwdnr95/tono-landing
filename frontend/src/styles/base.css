@@ -1,7 +1,14 @@
 @layer base {
   @font-face {
     font-family: P;
-    src: url('/fonts/tono-site.woff2') format('woff2');
+    src: url('/fonts/tono-site.woff2?v=2') format('woff2');
+    font-weight: 100 900;
+    font-display: swap;
+  }
+  /* Load the full typeface only when new copy uses characters outside the subset. */
+  @font-face {
+    font-family: PFull;
+    src: url('/fonts/pretendard-variable.woff2') format('woff2');
     font-weight: 100 900;
     font-display: swap;
   }
@@ -34,6 +41,7 @@
   body {
     font:
       450 16px/1.55 P,
+      PFull,
       'Malgun Gothic',
       sans-serif;
     color: var(--ink);
@@ -1504,6 +1512,7 @@
     padding: 13px 15px;
     font:
       460 16px/1.5 P,
+      PFull,
       sans-serif;
     letter-spacing: -0.023em;
     background: white;

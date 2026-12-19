@@ -41,6 +41,7 @@
     color: var(--ink);
     font-family:
       P,
+      PFull,
       -apple-system,
       'Malgun Gothic',
       sans-serif;
@@ -740,6 +741,7 @@
   .sheet select {
     font:
       400 16px/1.45 P,
+      PFull,
       sans-serif;
     letter-spacing: -0.025em;
     padding: 11px 12px;
