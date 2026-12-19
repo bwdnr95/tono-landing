@@ -27,6 +27,7 @@ const q=s=>document.querySelector(s),iframe=q('iframe'),stage=q('main'),frame=q(
 routes.forEach((x,i)=>pick.add(new Option(String(i+1).padStart(2,'0')+'　'+names[i],x)))
 let mode=innerWidth<750?'mobile':'pc'
 if(location.hash==='#mobile')mode='mobile'
+if(location.hash==='#pc')mode='pc'
 function size(){
  let aw=stage.clientWidth,ah=stage.clientHeight,phone=mode==='mobile',fit=phone&&aw<600
  let w=phone?(fit?aw:390):1440,h=fit?ah:(phone?844:900)
@@ -52,5 +53,10 @@ for(const button of document.querySelectorAll('[data-mode]'))button.onclick=()=>
  mode=button.dataset.mode;size();history.replaceState(null,'','#'+mode)
  requestAnimationFrame(()=>{if(atTop)win.scrollTo(0,0);else current?.scrollIntoView({block:'start'})})
 }
-addEventListener('resize',size);size();show('/')
+addEventListener('hashchange',()=>{
+ const next=location.hash.slice(1)
+ if((next==='pc'||next==='mobile')&&next!==mode) q('[data-mode="'+next+'"]').click()
+})
+addEventListener('resize',size);size()
+show(new URLSearchParams(location.search).get('section')==='scale' ? '/#scale' : '/')
 </script></body></html>

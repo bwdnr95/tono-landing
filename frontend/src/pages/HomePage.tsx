@@ -129,6 +129,66 @@ function Introduction() {
   )
 }
 
+// Review figures supplied for the design. The reservation count is the remainder.
+const totalRooms = 500
+const management = { properties: 37, rooms: 192 }
+const software = { properties: 20, rooms: 150 }
+const reservationRooms = totalRooms - management.rooms - software.rooms
+
+const services = [
+  {
+    label: '위탁운영',
+    href: paths.manage,
+    ...management,
+    description: '객실 판매부터 현장 관리와 정산까지',
+  },
+  {
+    label: '예약대행',
+    href: paths.book,
+    rooms: reservationRooms,
+    description: '요금 조정부터 예약 확정과 고객 응대까지',
+  },
+  {
+    label: '프로그램 단독 이용',
+    href: paths.tech,
+    ...software,
+    description: '직접 운영하며 TONO로 예약과 정산 관리',
+  },
+]
+
+function OperatingScale() {
+  return (
+    <section id="scale" className="scale bound" aria-labelledby="scale-title" data-nosnippet="">
+      <div className="scale-grid">
+        <div className="scale-total">
+          <h2 id="scale-title">토노와 함께하는 객실</h2>
+          <p className="scale-count">
+            <strong>{totalRooms}</strong>실
+          </p>
+        </div>
+        {services.map((service) => (
+          <a key={service.href} href={service.href}>
+            <h3>
+              {service.label}
+              <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true">
+                <path d="m7 3 7 7-7 7" stroke="currentColor" strokeWidth="1.7" fill="none" />
+              </svg>
+            </h3>
+            <p className="scale-count">
+              <strong>{service.rooms}</strong>실
+              {'properties' in service && <span>숙소 {service.properties}곳</span>}
+            </p>
+            <p className="scale-work">{service.description}</p>
+          </a>
+        ))}
+      </div>
+      <p className="scale-basis">
+        내부 검토용 수치 · 예약대행 {reservationRooms}실은 총 {totalRooms}실에서 역산했습니다.
+      </p>
+    </section>
+  )
+}
+
 function Services() {
   return (
     <section className="decision80 bound">
@@ -284,11 +344,12 @@ function Enquiry() {
     </section>
   )
 }
-export default function HomePage() {
+export default function HomePage({ preview }: { preview: boolean }) {
   return (
     <>
       <main>
         <Introduction />
+        {preview && <OperatingScale />}
         <Services />
         <FieldNotes />
         <Manifesto />
