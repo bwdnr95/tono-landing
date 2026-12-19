@@ -4,6 +4,9 @@
   "installCommand": "echo skip",
   "framework": null,
   "cleanUrls": true,
+  "functions": {
+    "api/**/*.py": { "includeFiles": "backend/app/models/contact.py" }
+  },
   "trailingSlash": false,
   "rewrites": [
     { "source": "/api/contact", "destination": "/api" },

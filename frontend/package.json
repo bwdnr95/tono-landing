@@ -5,9 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && node prerender.js",
+    "build": "tsc -b && node prerender.js",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:review": "tsc -b && node prerender.js --preview",
+    "preview:review": "vite preview --host 127.0.0.1 --outDir dist-review",
+    "test:site": "node tests/check-site.mjs"
   },
   "dependencies": {
     "react": "^19.2.0",
@@ -16,6 +19,7 @@
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.17",
+    "@types/node": "^22.20.7",
     "@types/react": "^19.2.5",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react-swc": "^4.2.2",

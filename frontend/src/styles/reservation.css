@@ -1,0 +1,540 @@
+main.sales90 {
+  --muted: #54585e;
+  --accent: #8b5f4d;
+  --space: clamp(76px, 7.7vw, 128px);
+  --split: clamp(44px, 6.5vw, 108px);
+}
+.sales90 section,
+.sales90 details {
+  scroll-margin-top: 86px;
+}
+.sales90 .k90 {
+  font-size: clamp(15px, 1.16vw, 19px);
+  line-height: 1.4;
+  letter-spacing: -0.035em;
+  color: var(--accent);
+  font-weight: 655;
+  margin: 0 0 19px;
+}
+.sales90 h1,
+.sales90 h2,
+.sales90 h3 {
+  color: #18191b;
+  letter-spacing: -0.055em;
+  font-weight: 680;
+  text-wrap: balance;
+}
+.sales90 h1 {
+  font-size: clamp(40px, 4.12vw, 66px);
+  line-height: 1.16;
+}
+.sales90 h2 {
+  font-size: clamp(34px, 3.16vw, 50px);
+  line-height: 1.2;
+}
+.sales90 .body90 {
+  font-size: clamp(17px, 1.36vw, 22px);
+  line-height: 1.68;
+  letter-spacing: -0.029em;
+  font-weight: 445;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.sales90 .body90 strong,
+.sales90 .body90 b {
+  font-weight: 645;
+  color: #22242a;
+}
+.sales90 h2 + .body90 {
+  margin-top: 25px;
+}
+.sales90 .body90 + .body90 {
+  margin-top: 12px;
+}
+.sales90 .more80 {
+  display: inline-flex;
+  color: #202125;
+  line-height: 1.4;
+  letter-spacing: -0.03em;
+  font-size: clamp(15px, 1.17vw, 19px);
+  gap: 10px;
+  font-weight: 610;
+  margin-top: 21px;
+}
+.sales90 .more80:hover,
+.reach90 a:hover b {
+  color: var(--accent);
+}
+.sales90 .black80 {
+  padding: 16px 23px;
+  gap: 13px;
+  letter-spacing: -0.027em;
+}
+.sales90 .black80:hover {
+  background: #393a3d;
+}
+.sales90 .black80 svg,
+.sales90 .more80 svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.7;
+}
+.sales90 .down90 svg {
+  transform: rotate(90deg);
+}
+.hero90,
+.convert90,
+.reach90,
+.measure90 > .bound,
+.work90 > .bound {
+  display: grid;
+  grid-template-columns: 1fr 1.06fr;
+  align-items: center;
+  column-gap: var(--split);
+  padding-block: var(--space);
+}
+section.hero90 {
+  grid-template-columns: 46fr 54fr;
+  column-gap: 4%;
+  padding-block: clamp(30px, 3vw, 58px) clamp(75px, 6.2vw, 108px);
+}
+.hero90 figure,
+.convert90 figure {
+  overflow: hidden;
+  border-radius: 20px;
+  isolation: isolate;
+}
+.hero90 img,
+.convert90 img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero90 figure {
+  height: clamp(420px, 39vw, 640px);
+}
+.hero90 img {
+  object-position: 43% 58%;
+}
+.hero90 .body90 {
+  margin-top: 24px;
+  max-width: 23.3em;
+}
+.actions90 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px clamp(16px, 2vw, 39px);
+  margin-top: 34px;
+}
+.sales90 .actions90 .more80 {
+  margin-top: 0;
+}
+.open90 {
+  padding: 12px 0 14px;
+}
+.read90,
+.read90 dd {
+  margin: 0;
+  padding: 0;
+}
+.read90 {
+  margin-top: 36px;
+}
+.read90 > div {
+  padding: 20px 0;
+  border-top: 1px solid #d9dade;
+}
+.read90 > div:last-child {
+  padding-bottom: 0;
+}
+.read90 dt {
+  font-size: clamp(18px, 1.52vw, 24px);
+  font-weight: 655;
+  letter-spacing: -0.038em;
+  line-height: 1.35;
+}
+.read90 dd {
+  font-size: clamp(16px, 1.19vw, 19px);
+  line-height: 1.59;
+  color: var(--muted);
+  margin-top: 7px;
+  letter-spacing: -0.028em;
+  text-wrap: pretty;
+}
+.sales90 .fine90 {
+  font-size: clamp(14px, 1.05vw, 17px);
+  color: #686a70;
+  line-height: 1.57;
+  letter-spacing: -0.023em;
+  margin-top: 17px;
+  text-wrap: pretty;
+}
+.convert90 {
+  grid-template-columns: 1.08fr 1fr;
+}
+.convert90 figure {
+  height: clamp(395px, 32.6vw, 522px);
+}
+.convert90 img {
+  object-position: 51% 66%;
+}
+.measure90 > .bound,
+.work90 > .bound {
+  align-items: start;
+}
+.measure90 .more80 svg {
+  transform: rotate(90deg);
+}
+.reach90 figure {
+  padding: 8% 7% 5%;
+  background: #f1f1f1;
+  border-radius: 20px;
+}
+.reach90 figure img {
+  box-shadow: 0 6px 20px #21232212;
+  border-radius: 7px;
+}
+.reach90 figure span {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+}
+.reach90 figure b {
+  font-size: 14px;
+  font-weight: 530;
+  letter-spacing: -0.026em;
+}
+.work90 .read90 {
+  margin: 0;
+}
+.work90 .read90 > div:first-child {
+  border: 0;
+  padding-top: 0;
+}
+.sales90 .questions80 h2,
+.sales90 .endcap80 h2 {
+  font-size: clamp(32px, 3vw, 46px);
+}
+.sales90 .endcap80 .more80 {
+  display: flex;
+  margin-top: 10px;
+}
+.sales90 .guide80 details p + p {
+  margin-top: 12px;
+}
+@media (max-width: 1150px) {
+  main.sales90 {
+    --split: 4.4vw;
+  }
+  .sales90 h1 {
+    font-size: 4.16vw;
+  }
+  .sales90 .black80 {
+    padding: 14px 18px;
+    gap: 9px;
+  }
+  .sales90 .hero90 figure {
+    height: 43vw;
+  }
+  .sales90 .hero90 .body90 {
+    font-size: 17px;
+  }
+  .actions90 {
+    margin-top: 24px;
+    gap: 6px 15px;
+  }
+}
+@media (max-width: 970px) {
+  .hero90 .actions90 .more80 {
+    font-size: 14px;
+    gap: 5px;
+  }
+  .sales90 .hero90 .black80 {
+    padding: 13px 14px;
+    font-size: 14px;
+  }
+  .sales90 h2 {
+    font-size: 3.52vw;
+  }
+  .sales90 .hero90 .body90 {
+    margin-top: 17px;
+    font-size: 16px;
+  }
+  .sales90 .hero90 figure {
+    height: 47vw;
+  }
+  .read90 {
+    margin-top: 24px;
+  }
+  .read90 > div {
+    padding-block: 15px;
+  }
+  .sales90 .body90 {
+    font-size: 16px;
+  }
+  .sales90 .convert90 figure {
+    height: 440px;
+  }
+  .sales90 .questions80 h2,
+  .sales90 .endcap80 h2 {
+    font-size: 3.22vw;
+  }
+}
+@media (max-width: 760px) {
+  main.sales90 {
+    --strip: min(88.6vw, 550px);
+    --space: 62px;
+  }
+  .sales90 section,
+  .sales90 details {
+    scroll-margin-top: 65px;
+  }
+  .hero90,
+  .convert90,
+  .reach90,
+  .measure90 > .bound,
+  .work90 > .bound,
+  .sales90 .questions80,
+  .sales90 .endcap80 {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 26px;
+  }
+  .sales90 .hero90 {
+    padding-block: 41px 48px;
+    gap: 29px;
+  }
+  .open90 {
+    padding: 0;
+  }
+  .sales90 .k90 {
+    font-size: 14.5px;
+    margin-bottom: 13px;
+  }
+  .sales90 h1 {
+    font-size: clamp(30px, 9.25vw, 48px);
+    line-height: 1.19;
+  }
+  .sales90 h2,
+  .sales90 .questions80 h2,
+  .sales90 .endcap80 h2 {
+    font-size: clamp(25px, 7.45vw, 37px);
+    line-height: 1.25;
+  }
+  .sales90 .body90,
+  .sales90 .hero90 .body90 {
+    font-size: clamp(16px, 4.3vw, 18px);
+    line-height: 1.6;
+    letter-spacing: -0.03em;
+    max-width: none;
+  }
+  .sales90 h2 + .body90,
+  .sales90 .hero90 .body90 {
+    margin-top: 17px;
+  }
+  .sales90 .hero90 figure,
+  .sales90 .convert90 figure,
+  .reach90 figure {
+    height: auto;
+    border-radius: 14px;
+  }
+  .sales90 .hero90 figure {
+    aspect-ratio: 1.21;
+  }
+  .sales90 .convert90 figure {
+    aspect-ratio: 1.39;
+  }
+  .sales90 .actions90 {
+    gap: 8px 19px;
+    margin-top: 23px;
+  }
+  .sales90 .hero90 .black80,
+  .sales90 .black80 {
+    font-size: 15px;
+    padding: 14px 17px;
+    gap: 7px;
+  }
+  .sales90 .hero90 .more80 {
+    font-size: 14px;
+    gap: 5px;
+  }
+  .sales90 .more80 {
+    margin-top: 14px;
+    gap: 6px;
+  }
+  .sales90 .more80 svg,
+  .sales90 .black80 svg {
+    width: 17px;
+    height: 17px;
+  }
+  .read90 dt {
+    font-size: 18px;
+  }
+  .read90 dd {
+    margin-top: 6px;
+    font-size: 15.5px;
+  }
+  .sales90 .fine90 {
+    font-size: 14px;
+    margin-top: 13px;
+  }
+  .measure90 > .bound,
+  .sales90 .questions80,
+  .sales90 .endcap80 {
+    gap: 18px;
+  }
+  .sales90 .endcap80,
+  .sales90 .questions80 {
+    padding-block: 52px;
+  }
+  .sales90 .endcap80 > div + div,
+  .sales90 .questions80 > div + div {
+    margin: 0;
+  }
+  .reach90 figure {
+    padding: 7% 6% 5%;
+  }
+  .reach90 figure span,
+  .reach90 figure b {
+    font-size: 12px;
+    margin-top: 0;
+  }
+  .reach90 figure span {
+    margin-top: 15px;
+  }
+}
+@media (max-width: 367px) {
+  .sales90 .hero90 .actions90 {
+    gap: 8px 12px;
+  }
+  .sales90 .hero90 .black80 {
+    font-size: 14px;
+    padding-inline: 13px;
+  }
+  .sales90 .actions90 .more80 {
+    font-size: 13px;
+  }
+}
+.sales90 #marketing {
+  background: #fff;
+}
+.measure90 > .bound {
+  grid-template-columns: 1.11fr 1fr;
+  gap: 4vw;
+}
+.sales90 #measure90 h2 {
+  font-size: clamp(30px, 3.05vw, 49px);
+}
+@media (min-width: 761px) and (max-width: 980px) {
+  .sales90 #measure90 h2 {
+    font-size: 3.05vw;
+  }
+}
+@media (max-width: 760px) {
+  .sales90 #measure90 h2 {
+    font-size: clamp(23px, 7.05vw, 37px);
+  }
+  .measure90 > .bound {
+    gap: 25px;
+  }
+}
+.sale90 .read90 {
+  grid-column: 2;
+  grid-row: 1/4;
+  margin: 0;
+}
+.sale90 .read90 > div:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+@media (max-width: 760px) {
+  .sale90 .read90 > div:first-child {
+    border-top: 1px solid #d9dade;
+    padding-top: 18px;
+  }
+}
+.sales90 .price93 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7%;
+  align-items: start;
+  padding-block: var(--space);
+}
+.sales90 .price93 .body90,
+.sales90 #measure90 h2 + .body90 {
+  max-width: 22em;
+}
+.sales90 .price93 .read90,
+.sales90 #measure90 .read90 {
+  margin-top: 0;
+}
+.sales90 :is(.price93, #measure90) .read90 > div:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.sales90 .price93 h2,
+.sales90 #measure90 h2 {
+  font-size: clamp(30px, 3.54vw, 56px);
+  line-height: 1.17;
+}
+.sales90 #conversion74 h2 {
+  font-size: clamp(25px, 2.91vw, 47px);
+}
+.sales90 #measure90 .bound {
+  grid-template-columns: 1fr 1fr;
+  gap: 7%;
+}
+.sales90 #measure90 .more80:not(.facts93) svg {
+  transform: none;
+}
+.sales90 .body90,
+.sales90 .read90 dd {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.sales90 #measure90 .read90 > div {
+  padding-bottom: 17px;
+}
+.sales90 #measure90 .read90 > div:last-child {
+  padding-bottom: 0;
+}
+@media (max-width: 760px) {
+  .sales90 .price93,
+  .sales90 #measure90 .bound {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+  .sales90 .price93 .read90 > div:first-child,
+  .sales90 #measure90 .read90 > div:first-child {
+    border-top: 1px solid #d9dade;
+    padding-top: 22px;
+  }
+  .sales90 .price93 h2,
+  .sales90 #measure90 h2 {
+    font-size: clamp(29px, 8.05vw, 38px);
+    line-height: 1.2;
+  }
+  .sales90 #conversion74 h2 {
+    font-size: clamp(21px, 6.64vw, 34px);
+  }
+  .sales90 #measure90 .more80 {
+    margin-top: 19px;
+  }
+  .sales90 .price93 .body90,
+  .sales90 #measure90 h2 + .body90 {
+    max-width: 100%;
+  }
+  .sales90 .price93 h2 br:first-of-type {
+    display: none;
+  }
+  .sales90 .price93 h2 {
+    font-size: clamp(22px, 6.5vw, 35px);
+  }
+}

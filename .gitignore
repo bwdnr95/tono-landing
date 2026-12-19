@@ -33,3 +33,8 @@ __pycache__/
 
 # Contacts backup (local only)
 backend/contacts/
+
+# Isolated local review, test captures and server build
+/.review/
+frontend/dist-ssr/
+frontend/dist-review/

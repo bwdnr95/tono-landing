@@ -1,0 +1,56 @@
+<!doctype html><html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>토노오퍼레이션 · 전체 시안 | PC와 모바일</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px -apple-system,BlinkMacSystemFont,'Malgun Gothic',sans-serif;letter-spacing:-.035em;overflow:hidden;background:#e6e7e9;color:#f7f8fa}
+header{height:56px;display:grid;align-items:center;grid-template-columns:1fr auto 1fr;gap:16px;background:#1d1e20;padding:0 22px}
+header section,nav{display:flex;align-items:center;gap:5px}header b{font-size:13px;letter-spacing:.06em;font-weight:620}header b small{font-size:12px;letter-spacing:-.03em;font-weight:450;color:#c4c5c9;margin-left:12px}
+button,select{cursor:pointer;font:inherit;white-space:nowrap;color:inherit;letter-spacing:inherit;border:0;padding:0 12px;border-radius:6px;background:none;height:34px;font-weight:580}button{display:flex;align-items:center;justify-content:center}button:hover,select:hover{background-color:#424448}button:focus-visible,select:focus-visible{outline:2px solid #80bff8}svg{fill:none;stroke:currentColor;width:18px;height:18px;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round}
+section button{padding:0;width:33px}select{background-color:#333538;color:white;padding:0 25px 0 12px;width:197px;appearance:none}option{background:#fff;color:#18191c}label{position:relative}label svg{position:absolute;right:8px;top:9px;pointer-events:none;width:16px;height:16px}nav{justify-self:end;gap:2px}nav button{color:#dedfe2;font-size:13px}button[aria-pressed=true]{color:#161719;background:#fff}#top{margin-left:12px;gap:5px}#top svg{width:16px}
+main{height:calc(100dvh - 56px);width:100%;display:flex;align-items:center;justify-content:center;position:relative}.frame{position:relative;overflow:hidden;background:white;box-shadow:0 5px 28px #21232612}iframe{display:block;position:absolute;top:0;left:0;transform-origin:0 0;border:0;background:white}
+@media(max-width:940px){header{display:flex;justify-content:space-between;padding:0 10px;gap:4px}header b{display:none}}
+@media(max-width:550px){header{padding:0 7px;height:49px}main{height:calc(100dvh - 49px)}#top{display:none}section{flex:1;min-width:0}header section{gap:0}section button{width:28px;flex:none}section label{flex:1;max-width:195px}select{width:100%;font-size:12px;padding-left:8px}button{padding:0 9px;font-size:12px}nav button{font-size:12px}label svg{right:4px}}@media(max-width:350px){section button:first-child{display:none}button{padding:0 7px}}
+</style></head><body>
+<header><b>TONO OPERATION<small>배포 전 검토</small></b>
+<section aria-label="페이지 이동">
+<button type="button" id="prev" aria-label="이전 페이지"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+<label><select id="picker" aria-label="전체 페이지"></select><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></label>
+<button type="button" id="next" aria-label="다음 페이지"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+</section>
+<nav aria-label="화면 크기"><button data-mode="pc">PC</button><button data-mode="mobile">모바일</button><button id="top" aria-label="맨 위로"><svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>맨 위로</button></nav>
+</header><main><div class="frame"><iframe sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms" title="토노오퍼레이션 실제 개발본"></iframe></div></main>
+<script>
+
+const routes=/*REVIEW_URLS*/[]
+const names=/*REVIEW_NAMES*/[]
+const q=s=>document.querySelector(s),iframe=q('iframe'),stage=q('main'),frame=q('.frame'),pick=q('#picker')
+routes.forEach((x,i)=>pick.add(new Option(String(i+1).padStart(2,'0')+'　'+names[i],x)))
+let mode=innerWidth<750?'mobile':'pc'
+if(location.hash==='#mobile')mode='mobile'
+function size(){
+ let aw=stage.clientWidth,ah=stage.clientHeight,phone=mode==='mobile',fit=phone&&aw<600
+ let w=phone?(fit?aw:390):1440,h=fit?ah:(phone?844:900)
+ let scale=fit?1:Math.min((aw-(aw<=580?0:24))/w,(ah-22)/h,phone?1.26:1.35)
+ iframe.width=w;iframe.height=h;iframe.style.transform='scale('+scale+')';frame.style.width=w*scale+'px';frame.style.height=h*scale+'px'
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)))
+}
+
+function show(url){iframe.src=url;pick.value=url}
+iframe.addEventListener('load',()=>{
+ const current=iframe.contentWindow.location.pathname.replace(/\/$/,'')||'/'
+ if(routes.includes(current))pick.value=current
+})
+pick.onchange=()=>show(pick.value)
+function step(n){show(routes[(routes.indexOf(pick.value)+n+routes.length)%routes.length])}
+q('#prev').onclick=()=>step(-1)
+q('#next').onclick=()=>step(1)
+q('#top').onclick=()=>iframe.contentWindow.scrollTo({top:0,behavior:'smooth'})
+for(const button of document.querySelectorAll('[data-mode]'))button.onclick=()=>{
+ const win=iframe.contentWindow
+ const current=[...iframe.contentDocument.querySelectorAll('main section,footer')].filter(e=>e.getBoundingClientRect().top<win.innerHeight/3).at(-1)
+ const atTop=win.scrollY<70
+ mode=button.dataset.mode;size();history.replaceState(null,'','#'+mode)
+ requestAnimationFrame(()=>{if(atTop)win.scrollTo(0,0);else current?.scrollIntoView({block:'start'})})
+}
+addEventListener('resize',size);size();show('/')
+</script></body></html>

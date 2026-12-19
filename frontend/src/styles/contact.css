@@ -1,0 +1,445 @@
+.inquiry89 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 9%;
+  width: min(86.5%, 1230px);
+  margin: 0 auto;
+  padding: clamp(76px, 11vh, 154px) 0 clamp(94px, 13vh, 180px);
+  min-height: min(770px, calc(100svh - 78px));
+  scroll-margin-top: 88px;
+  align-content: start;
+  color: #17181b;
+}
+.inquiry89 * {
+  box-sizing: border-box;
+}
+.inquiry89 [hidden] {
+  display: none !important;
+}
+.inquiry89 h1 {
+  font-size: clamp(37px, 3.53vw, 58px);
+  line-height: 1.185;
+  letter-spacing: -0.052em;
+  font-weight: 695;
+  text-wrap: balance;
+  word-break: keep-all;
+  margin: 17px 0 19px;
+}
+.inquiry89 :is(button, input, select, textarea) {
+  font-family: inherit;
+  letter-spacing: -0.023em;
+  line-height: 1.4;
+}
+.inquiry89 #what80 {
+  font-size: clamp(17px, 1.29vw, 21px);
+  font-weight: 430;
+  line-height: 1.62;
+  letter-spacing: -0.027em;
+  color: #52545a;
+  max-width: 26em;
+  margin: 0;
+  text-wrap: pretty;
+}
+.inquiry89 #toggle89 {
+  min-height: 44px;
+  color: #805541;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  font-size: clamp(15px, 1.06vw, 18px);
+  font-weight: 650;
+  text-align: left;
+  padding: 5px 0;
+}
+#toggle89 #for80 {
+  white-space: nowrap;
+}
+#current89 {
+  min-width: 0;
+  border-left: 1px solid #cfc3ba;
+  padding-left: 10px;
+}
+#toggle89 b {
+  color: #4e5157;
+  flex: none;
+  font-size: 13px;
+  margin-left: 6px;
+  font-weight: 560;
+}
+#toggle89 svg {
+  width: 15px;
+  height: 15px;
+  color: #4e5157;
+  margin-left: -4px;
+  stroke-width: 1.85;
+}
+#toggle89[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.inquiry89 #pick89 {
+  padding: 13px 0 12px;
+  border-block: 1px solid #ddd;
+  margin: 4px 0 18px;
+}
+#pick89 #topics89 {
+  margin-top: 12px;
+}
+.inquiry89 #picked89 {
+  display: flex;
+  margin: 11px 0 0 auto;
+  background: #f2f2f4;
+  color: #171819;
+  font-size: 14px;
+  padding: 8px 17px;
+  border-radius: 40px;
+  font-weight: 620;
+  min-height: 40px;
+}
+.inquiry89 label {
+  display: block;
+  font-size: 17px;
+  font-weight: 635;
+  margin: 0 0 9px;
+}
+.inquiry89 label small {
+  font-size: 13px;
+  font-weight: 500;
+  color: #65676c;
+  padding-left: 3px;
+}
+.inquiry89 :is(input, textarea, select) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  background: #fff;
+  outline-offset: 1px;
+  border: 1px solid #c8c9cd;
+  border-radius: 9px;
+  font-size: 16px;
+  font-weight: 430;
+  padding: 13px 15px;
+  color: #1a1c21;
+  min-height: 49px;
+}
+.inquiry89 :is(input, textarea)::placeholder {
+  color: #70737a;
+  opacity: 1;
+}
+.inquiry89 textarea {
+  line-height: 1.52;
+  resize: vertical;
+  margin: 0 0 25px;
+  min-height: 117px;
+  word-break: keep-all;
+}
+.inquiry89 label[for='memo80'] {
+  margin: 0 0 5px;
+}
+#hint89,
+.sample89 p,
+.fine89 {
+  font-size: 13.5px;
+  color: #696d74;
+  line-height: 1.44;
+  font-weight: 460;
+}
+#hint89 {
+  margin-bottom: 12px;
+}
+.inquiry89 :is(input, textarea, select):focus {
+  outline: 2px solid #89624f;
+  border-color: #89624f;
+}
+.inquiry89 #error80 {
+  font-size: 14px;
+  color: #a63126;
+  line-height: 1.3;
+  margin-top: 6px;
+}
+.inquiry89 .next89,
+.inquiry89 #edit80 {
+  padding: 10px 22px;
+  min-height: 52px;
+  border-radius: 99px;
+  background: #191a1c;
+  color: white;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 630;
+  display: flex;
+  width: 100%;
+  margin: 24px 0 0;
+}
+.next89 svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.8;
+}
+.inquiry89 .next89:hover {
+  background: #39393c;
+}
+.sample89 {
+  display: flex;
+  align-items: center;
+  margin: 10px 0 0;
+  justify-content: space-between;
+  gap: 12px;
+}
+.inquiry89 #sample80 {
+  font-size: 14px;
+  font-weight: 620;
+  color: #76503d;
+  min-height: 44px;
+  flex: none;
+}
+.write89 {
+  padding-top: 6px;
+}
+.inquiry89 h2 {
+  font-size: clamp(23px, 1.85vw, 32px);
+  letter-spacing: -0.042em;
+  line-height: 1.32;
+  margin: 0 0 21px;
+}
+.inquiry89 dl {
+  margin: 0 0 26px;
+  border-top: 1px solid #dadbdf;
+}
+.inquiry89 dl > div {
+  padding: 17px 0;
+  border-bottom: 1px solid #e1e2e6;
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 9px;
+}
+.inquiry89 dt {
+  font-size: 14px;
+  font-weight: 540;
+  color: #60636a;
+}
+.inquiry89 dd {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+.inquiry89 dl > div:first-child dd {
+  font-size: 21px;
+  font-weight: 650;
+}
+.pair89 {
+  display: flex;
+  gap: 10px;
+}
+.inquiry89 #edit80 {
+  width: 36%;
+  background: white;
+  color: #1c1c1e;
+  border: 1px solid #ccc;
+  padding-inline: 5px;
+}
+.inquiry89 .pair89 button {
+  margin: 0;
+}
+.inquiry89 #finish80 {
+  flex: 1;
+  padding-inline: 10px;
+}
+.inquiry89 .fine89 {
+  margin-top: 18px;
+}
+.inquiry89 #complete80 p {
+  font-size: 17px;
+  color: #4a4d54;
+  line-height: 1.55;
+}
+.inquiry89 a {
+  display: inline-flex;
+  font-weight: 615;
+  font-size: 16px;
+  color: #805541;
+  margin: 20px 19px 0 0;
+  min-height: 40px;
+  align-items: center;
+}
+.inquiry89 #preview80:focus,
+.inquiry89 #complete80:focus {
+  outline: none;
+}
+@media (max-width: 920px) {
+  .inquiry89 {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 48px 0 68px;
+    width: min(88.7%, 600px);
+    min-height: 0;
+    scroll-margin-top: 70px;
+  }
+  .write89 {
+    padding: 0;
+  }
+  .inquiry89 h1 {
+    font-size: clamp(28px, 7.5vw, 40px);
+    margin: 8px 0 12px;
+    line-height: 1.23;
+  }
+  .inquiry89 #what80 {
+    font-size: 16px;
+    max-width: none;
+    line-height: 1.54;
+  }
+  .inquiry89 #toggle89 {
+    font-size: 14px;
+    gap: 7px;
+  }
+  .inquiry89 label {
+    font-size: 16px;
+  }
+  .inquiry89 #hint89,
+  .sample89 p,
+  .inquiry89 .fine89 {
+    font-size: 12.5px;
+  }
+  .inquiry89 textarea {
+    min-height: 98px;
+    margin-bottom: 20px;
+  }
+  .inquiry89 .next89,
+  .inquiry89 #edit80 {
+    margin-top: 18px;
+    min-height: 48px;
+    font-size: 15.5px;
+  }
+  .inquiry89 .pair89 button {
+    margin-top: 0;
+  }
+  .inquiry89 #sample80 {
+    font-size: 13.5px;
+  }
+  .inquiry89 .sample89 {
+    margin-top: 4px;
+  }
+  .inquiry89 #pick89 {
+    margin: 0 0 16px;
+  }
+  .inquiry89 #pick89 select {
+    padding: 9px 12px;
+    min-height: 44px;
+  }
+  .inquiry89 #picked89 {
+    margin-top: 8px;
+  }
+  .inquiry89 dd {
+    font-size: 15.5px;
+  }
+  .inquiry89 dl > div:first-child dd {
+    font-size: 18px;
+  }
+}
+@media (max-width: 600px) {
+  .inquiry89 {
+    padding: 22px 0 52px;
+  }
+  .inquiry89 .story89,
+  .inquiry89 .write89 {
+    min-width: 0;
+  }
+  .inquiry89 #toggle89 {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .inquiry89 #toggle89 b {
+    margin-left: auto;
+    padding-left: 6px;
+  }
+  .inquiry89 textarea {
+    padding: 11px 13px;
+  }
+  .inquiry89 .next89 {
+    margin-top: 19px;
+  }
+  .inquiry89 #finish80 {
+    margin-top: 0;
+  }
+}
+.inquiry89 #edit80,
+.inquiry89 #finish80 {
+  margin-top: 0;
+  min-height: 50px;
+}
+.inquiry89 #toggle89 {
+  justify-content: flex-start;
+}
+.inquiry89 #preview80 dl {
+  margin-bottom: 22px;
+}
+@media (min-width: 921px) {
+  .inquiry89 {
+    padding-top: clamp(94px, 14svh, 176px);
+    min-height: calc(100svh - 78px);
+  }
+  .inquiry89 #toggle89 {
+    font-size: 16px;
+  }
+  .inquiry89 .story89 {
+    max-width: 545px;
+  }
+}
+@media (max-width: 365px) {
+  .inquiry89 #toggle89 {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .inquiry89 #current89 {
+    padding-left: 6px;
+  }
+  .inquiry89 .sample89 {
+    gap: 5px;
+  }
+  .inquiry89 .sample89 p,
+  .inquiry89 #sample80 {
+    font-size: 12px;
+  }
+}
+
+.follow89 {
+  padding: 0 0 22px;
+}
+.inquiry89 .follow89 h2 {
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 640;
+  margin: 0 0 6px;
+  letter-spacing: -0.025em;
+  color: #805541;
+}
+.inquiry89 #expect89 {
+  font-size: 15.5px;
+  line-height: 1.54;
+  color: #55575d;
+  word-break: keep-all;
+}
+.inquiry89:has(#preview80:not([hidden])) h1 {
+  margin-top: 6px;
+}
+@media (max-width: 920px) {
+  .inquiry89:has(#preview80:not([hidden])) {
+    gap: 12px;
+  }
+  .inquiry89:has(#preview80:not([hidden])) h1 {
+    font-size: 26px;
+    margin-top: 8px;
+  }
+  .inquiry89 #expect89 {
+    font-size: 14.5px;
+  }
+  .inquiry89 dl > div {
+    padding: 13px 0;
+  }
+  .inquiry89 .fine89 {
+    margin-top: 12px;
+  }
+}

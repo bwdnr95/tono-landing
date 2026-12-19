@@ -1,27 +1,289 @@
-import Hero from '../components/home/Hero.tsx'
-import PainPoints from '../components/home/PainPoints.tsx'
-import BeforeAfter from '../components/home/BeforeAfter.tsx'
-import Results from '../components/home/Results.tsx'
-import Solution from '../components/home/Solution.tsx'
-import Process from '../components/home/Process.tsx'
-import ServiceTiers from '../components/home/ServiceTiers.tsx'
-import Testimonials from '../components/home/Testimonials.tsx'
-import About from '../components/home/About.tsx'
-import CTA from '../components/home/CTA.tsx'
+import { paths } from '../site'
+function Introduction() {
+  return (
+    <section id="intro">
+      <div className="hero">
+        <h1>
+          <span>좋은 환대를</span> <span>우연에 맡기지 않습니다.</span>
+        </h1>
+        <p className="promise80">
+          <span>토노오퍼레이션은 숙박 자산을 운영하고,</span>{' '}
+          <span>그 경험과 노하우를 토대로 프로그램 ‘TONO’를 직접 만듭니다.</span>
+        </p>
+        <div className="direct80" aria-label="사업별 상세">
+          <a href={paths.manage}>
+            <b>
+              위탁운영
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="m7 3 7 7-7 7" />
+              </svg>
+            </b>
+            <span>판매부터 현장 관리까지</span>
+          </a>
+          <a href={paths.tech}>
+            <b>
+              운영 프로그램
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="m7 3 7 7-7 7" />
+              </svg>
+            </b>
+            <span>위탁 없이 단독 도입</span>
+          </a>
+          <a href={paths.book}>
+            <b>
+              예약대행
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="m7 3 7 7-7 7" />
+              </svg>
+            </b>
+            <span>요금 전략과 예약 응대</span>
+          </a>
+          <a href={paths.renew}>
+            <b>
+              숙소 리브랜딩
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="m7 3 7 7-7 7" />
+              </svg>
+            </b>
+            <span>공간 기획부터 재개장까지</span>
+          </a>
+        </div>
+      </div>
+      <div className="art">
+        <a
+          className="place"
+          href={paths.manage + '#settlement'}
+          aria-label="위탁운영 소유주 정산 예시 보기"
+        >
+          <img
+            src="/media/home-39a465db.jpeg"
+            alt="가운과 거울에 비친 침실"
+            fetchPriority="high"
+            width="1536"
+            height="1024"
+            decoding="async"
+          />
+          <span className="caption">
+            소유주 정산 예시
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M3 17 17 3M4 3h13v13" />
+            </svg>
+          </span>
+        </a>
+        <a
+          className="product"
+          href={paths.tech + '#day67'}
+          aria-label="당일 예약부터 체크인까지 실제 업무 화면 보기"
+        >
+          <span className="duet">
+            <span className="laptop">
+              <span className="lcd">
+                <img
+                  src="/media/home-38a10d0a.jpeg"
+                  alt="객실별 예약 일정이 나란히 표시된 토노의 예약 타임라인 예시"
+                  width="1640"
+                  height="1002"
+                  decoding="async"
+                />
+              </span>
+              <span className="foot" />
+            </span>
+            <span className="phone">
+              <span className="case">
+                <span className="glass">
+                  <span aria-hidden="true" className="status">
+                    1:30{' '}
+                    <svg viewBox="0 0 48 12">
+                      <path d="M0 11V8h3v3zm4 0V6h3v5zm4 0V4h3v7zm4 0V1h3v10zm5-7q6-6 13 0l-2 2q-4-4-9 0zm3 3q4-4 7 0l-1.8 1.8q-1.5-1.5-3.5 0zm2.5 2.6q1.5-1.4 3 0l-1.5 1.7zM34 3H45V9H34Z" />
+                      <rect x="32" y="1.5" width="15" height="9" rx="2" fill="none" stroke="currentColor" />
+                    </svg>
+                  </span>
+                  <img
+                    src="/media/home-b762b739.jpeg"
+                    alt="오늘 도착하는 객실의 청소와 출입 준비 상태 예시"
+                    width="780"
+                    height="1484"
+                    decoding="async"
+                    loading="lazy"
+                  />
+                </span>
+              </span>
+            </span>
+          </span>
+          <span className="caption">
+            <span className="desktop-title">TONO 업무 화면</span>
+            <span className="mobile-title">TONO 업무 화면</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M3 17 17 3M4 3h13v13" />
+            </svg>
+          </span>
+        </a>
+      </div>
+    </section>
+  )
+}
 
+function Services() {
+  return (
+    <section className="decision80 bound">
+      <div>
+        <p className="eyebrow80">서비스 비교</p>
+        <h2>
+          어디까지 맡길지
+          <br />
+          고민되시나요?
+        </h2>
+        <a className="more80" href={paths.service}>
+          네 가지 서비스 비교하기{' '}
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 12h17M13 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+      <div className="guide80">
+        <details>
+          <summary>토노오퍼레이션과 TONO는 어떻게 다른가요?</summary>
+          <p>
+            토노오퍼레이션은 숙박 자산을 운영하고 숙소를 리브랜딩하는 회사입니다. TONO는 현장에서 쌓은 운영
+            노하우를 담아 직접 개발한 숙소 운영 프로그램입니다. 위탁 없이 프로그램만 도입할 수도 있습니다.
+          </p>
+          <a className="more80" href={paths.tech}>
+            운영 프로그램 보기{' '}
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 12h17M13 5l7 7-7 7" />
+            </svg>
+          </a>
+        </details>
+        <details>
+          <summary>우리 숙소에는 어떤 서비스가 맞을까요?</summary>
+          <p>
+            현장 관리까지 맡기려면 위탁운영, 현장팀이 있고 판매와 문의를 맡기려면 예약대행이 맞습니다. 직접
+            운영할 팀은 TONO를, 공간을 고치거나 다시 문을 여는 숙소는 리브랜딩을 살펴보세요.
+          </p>
+          <a className="more80" href={paths.service}>
+            업무 범위와 견적 기준 비교하기{' '}
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 12h17M13 5l7 7-7 7" />
+            </svg>
+          </a>
+        </details>
+      </div>
+    </section>
+  )
+}
+
+function FieldNotes() {
+  return (
+    <section className="field80 mist">
+      <div className="bound">
+        <p className="eyebrow80">토노가 일하는 방식</p>
+        <h2>공간을 바꿀 때도, 예약을 받을 때도.</h2>
+        <div className="pair80">
+          <a href={paths.jeju}>
+            <img
+              src="/media/home-c6bab7b2.jpeg"
+              alt="옛 상가에 계획한 거실과 식탁"
+              loading="lazy"
+              width="1440"
+              height="810"
+              decoding="async"
+            />
+            <small>제주 구옥　 /　공사 중 · 완공 전 렌더링</small>
+            <h3>
+              옛 상가에 주방을 둔 이유{' '}
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 12h17M13 5l7 7-7 7" />
+              </svg>
+            </h3>
+            <p>
+              두 가족이 식사는 함께하고 잠은 따로 잘 수 있도록 안채와 별채, 옛 상가의 쓰임을 다시
+              정했습니다.
+            </p>
+          </a>
+          <a href={paths.book + '#reservation'}>
+            <img
+              src="/media/home-e059463a.jpeg"
+              alt="밤에 불을 밝힌 야외 수영장"
+              loading="lazy"
+              width="1600"
+              height="1066"
+              decoding="async"
+            />
+            <small>예약대행　·　날짜별 판매 전략</small>
+            <h3>
+              일찍 마감된 날, 제값을 받았을까요?{' '}
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 12h17M13 5l7 7-7 7" />
+              </svg>
+            </h3>
+            <p>
+              예약 속도와 남은 객실, 주변 숙소에서 손님이 낼 총액을 살펴 할인과 요금을 조정할 시점을
+              정합니다.
+            </p>
+          </a>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Manifesto() {
+  return (
+    <section className="brand80">
+      <div className="bound">
+        <p className="eyebrow80">토노오퍼레이션</p>
+        <h2>
+          한 번 부탁한 일을
+          <br />
+          다음 근무자도 알 수 있도록.
+        </h2>
+        <p>
+          손님에게 약속한 일은 예약에 남깁니다. 준비를 마친 동료가 표시하면, 다음 사람이 그 자리에서
+          이어갑니다. 현장에서 쌓은 노하우를 매일 쓰는 프로그램에 담는 이유입니다.
+        </p>
+        <a className="more80" href={paths.about}>
+          토노의 환대와 일하는 문화{' '}
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 12h17M13 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+    </section>
+  )
+}
+
+function Enquiry() {
+  return (
+    <section className="endcap80 bound">
+      <h2>
+        지금 가장 고민되는
+        <br /> 일이 무엇인가요?
+      </h2>
+      <div>
+        <p>
+          숙소를 준비하는 중이거나 맡길 범위를 정하지 못하셨어도 괜찮습니다. 지금 하고 계신 일부터
+          듣겠습니다.
+        </p>
+        <a className="black80" href={paths.contact + '?service=unknown'}>
+          상담 문의{' '}
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 12h17M13 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+    </section>
+  )
+}
 export default function HomePage() {
   return (
-    <main>
-      <Hero />
-      <PainPoints />
-      <BeforeAfter />
-      <Results />
-      <Solution />
-      <Process />
-      <ServiceTiers />
-      <Testimonials />
-      <About />
-      <CTA />
-    </main>
+    <>
+      <main>
+        <Introduction />
+        <Services />
+        <FieldNotes />
+        <Manifesto />
+        <Enquiry />
+      </main>
+    </>
   )
 }

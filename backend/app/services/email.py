@@ -74,7 +74,7 @@ def _build_customer_html(data: ContactRequest) -> str:
               상담 신청이 접수되었습니다
             </h1>
             <p style="margin:0 0 32px;font-size:14px;color:#6b6560;line-height:1.7;">
-              {data.name}님, 감사합니다. 담당자가 확인 후 <span style="color:#b8845f;font-weight:600;">24시간 내</span> 연락드리겠습니다.
+              상담을 신청해 주셔서 감사합니다. 내용을 확인하고 연락드리겠습니다.
             </p>
 
             <!-- 신청자 정보 -->
@@ -89,15 +89,15 @@ def _build_customer_html(data: ContactRequest) -> str:
                   <table width="100%" cellpadding="0" cellspacing="0">
                     <tr>
                       <td style="padding:9px 0;font-size:13px;color:#9e978e;width:90px;border-bottom:1px solid #e8e4de;">이름</td>
-                      <td style="padding:9px 0;font-size:13px;color:#1a1815;font-weight:600;border-bottom:1px solid #e8e4de;">{data.name}</td>
+                      <td style="padding:9px 0;font-size:13px;color:#1a1815;font-weight:600;border-bottom:1px solid #e8e4de;">{data.name or '-'}</td>
                     </tr>
                     <tr>
                       <td style="padding:9px 0;font-size:13px;color:#9e978e;width:90px;border-bottom:1px solid #e8e4de;">연락처</td>
-                      <td style="padding:9px 0;font-size:13px;color:#1a1815;border-bottom:1px solid #e8e4de;">{data.phone}</td>
+                      <td style="padding:9px 0;font-size:13px;color:#1a1815;border-bottom:1px solid #e8e4de;">{data.phone or '-'}</td>
                     </tr>
                     <tr>
                       <td style="padding:9px 0;font-size:13px;color:#9e978e;width:90px;">이메일</td>
-                      <td style="padding:9px 0;font-size:13px;color:#1a1815;">{data.email}</td>
+                      <td style="padding:9px 0;font-size:13px;color:#1a1815;">{data.email or '-'}</td>
                     </tr>
                   </table>
                 </td>
@@ -202,11 +202,11 @@ def _build_admin_html(data: ContactRequest) -> str:
         </tr>
         <tr>
           <td style="padding:28px 32px;">
-            <h2 style="margin:0 0 24px;font-size:18px;color:#f0ede8;font-weight:700;">{data.name}님의 상담 신청</h2>
+            <h2 style="margin:0 0 24px;font-size:18px;color:#f0ede8;font-weight:700;">홈페이지 상담 신청</h2>
             <table width="100%" cellpadding="0" cellspacing="0" style="background:#141311;border:1px solid #1e1c18;border-radius:10px;">
-              <tr><td style="padding:14px 20px;font-size:12px;color:#5a564e;border-bottom:1px solid #1e1c18;width:80px;">이름</td><td style="padding:14px 20px;font-size:13px;color:#f0ede8;border-bottom:1px solid #1e1c18;font-weight:600;">{data.name}</td></tr>
-              <tr><td style="padding:14px 20px;font-size:12px;color:#5a564e;border-bottom:1px solid #1e1c18;">연락처</td><td style="padding:14px 20px;font-size:13px;color:#f0ede8;border-bottom:1px solid #1e1c18;">{data.phone}</td></tr>
-              <tr><td style="padding:14px 20px;font-size:12px;color:#5a564e;border-bottom:1px solid #1e1c18;">이메일</td><td style="padding:14px 20px;font-size:13px;color:#d4a07a;border-bottom:1px solid #1e1c18;">{data.email}</td></tr>
+              <tr><td style="padding:14px 20px;font-size:12px;color:#5a564e;border-bottom:1px solid #1e1c18;width:80px;">이름</td><td style="padding:14px 20px;font-size:13px;color:#f0ede8;border-bottom:1px solid #1e1c18;font-weight:600;">{data.name or '-'}</td></tr>
+              <tr><td style="padding:14px 20px;font-size:12px;color:#5a564e;border-bottom:1px solid #1e1c18;">연락처</td><td style="padding:14px 20px;font-size:13px;color:#f0ede8;border-bottom:1px solid #1e1c18;">{data.phone or '-'}</td></tr>
+              <tr><td style="padding:14px 20px;font-size:12px;color:#5a564e;border-bottom:1px solid #1e1c18;">이메일</td><td style="padding:14px 20px;font-size:13px;color:#d4a07a;border-bottom:1px solid #1e1c18;">{data.email or '-'}</td></tr>
               <tr><td style="padding:14px 20px;font-size:12px;color:#5a564e;border-bottom:1px solid #1e1c18;">위치</td><td style="padding:14px 20px;font-size:13px;color:#f0ede8;border-bottom:1px solid #1e1c18;">{data.location or '-'}</td></tr>
               <tr><td style="padding:14px 20px;font-size:12px;color:#5a564e;border-bottom:1px solid #1e1c18;">유형</td><td style="padding:14px 20px;font-size:13px;color:#f0ede8;border-bottom:1px solid #1e1c18;">{data.propertyType or '-'}</td></tr>
               <tr><td style="padding:14px 20px;font-size:12px;color:#5a564e;border-bottom:1px solid #1e1c18;">객실 수</td><td style="padding:14px 20px;font-size:13px;color:#f0ede8;border-bottom:1px solid #1e1c18;">{data.rooms or '-'}</td></tr>
@@ -246,22 +246,25 @@ async def send_confirmation_email(data: ContactRequest) -> bool:
     admin_msg = _create_message(
         sender=sender,
         to=admin_email,
-        subject=f"[상담신청] {data.name} / {data.location} / {data.propertyType}",
-        html=_build_admin_html(data),
+        subject="[상담신청] 토노오퍼레이션 홈페이지",
+        html=_build_admin_html(data.html_copy()),
     )
     service.users().messages().send(userId="me", body=admin_msg).execute()
 
     # 2) 고객 접수 확인
+    if not data.email:
+        return True
+
     customer_msg = _create_message(
         sender=sender,
         to=data.email,
-        subject=f"[TONO] {data.name}님, 상담 신청이 접수되었습니다",
-        html=_build_customer_html(data),
+        subject="[TONO] 상담 신청이 접수되었습니다",
+        html=_build_customer_html(data.html_copy()),
     )
     try:
         service.users().messages().send(userId="me", body=customer_msg).execute()
     except Exception:
         logger.exception("고객 확인 이메일 발송 실패")
 
-    logger.info("Gmail API 관리자 이메일 발송 완료 — 관리자: %s, 고객 확인 대상: %s", admin_email, data.email)
+    logger.info("Gmail API 관리자 알림 발송 완료")
     return True

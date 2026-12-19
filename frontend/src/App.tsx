@@ -1,26 +1,53 @@
-import { Routes, Route } from 'react-router-dom'
-import Navigation from './components/layout/Navigation.tsx'
-import Footer from './components/layout/Footer.tsx'
-import HomePage from './pages/HomePage.tsx'
-import ServicePage from './pages/ServicePage.tsx'
-import ContactPage from './pages/ContactPage.tsx'
-import PortfolioPage from './pages/PortfolioPage.tsx'
-import ScrollToTop from './components/ui/ScrollToTop.tsx'
-import KakaoFloat from './components/ui/KakaoFloat.tsx'
+import type { ComponentType } from 'react'
+import { type Page } from './site'
+import Navigation from './components/layout/Navigation'
+import Footer from './components/layout/Footer'
+import HomePage from './pages/HomePage'
+import ManagementPage from './pages/ManagementPage'
+import SoftwarePage from './pages/SoftwarePage'
+import ReservationPage from './pages/ReservationPage'
+import RebrandingPage from './pages/RebrandingPage'
+import ServicePage from './pages/ServicePage'
+import PortfolioPage from './pages/PortfolioPage'
+import JejuPage from './pages/JejuPage'
+import AboutPage from './pages/AboutPage'
+import ContactPage from './pages/ContactPage'
 
-export default function App() {
+const screens: Record<Page, ComponentType> = {
+  home: HomePage,
+  manage: ManagementPage,
+  tech: SoftwarePage,
+  book: ReservationPage,
+  renew: RebrandingPage,
+  service: ServicePage,
+  portfolio: PortfolioPage,
+  jeju: JejuPage,
+  about: AboutPage,
+  contact: ContactPage,
+}
+
+export default function App({ page }: { page: Page }) {
+  const Screen = screens[page]
   return (
     <>
-      <ScrollToTop />
-      <Navigation />
-      <KakaoFloat />
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/service" element={<ServicePage />} />
-        <Route path="/portfolio" element={<PortfolioPage />} />
-        <Route path="/contact" element={<ContactPage />} />
-      </Routes>
-      <Footer />
+      <a href="#content" className="skip">
+        본문 바로가기
+      </a>
+      <Navigation page={page} />
+      <div id="content" tabIndex={-1} />
+      <Screen />
+      <Footer page={page} />
+      <dialog className="pop" aria-labelledby="title53">
+        <div className="dhead">
+          <b id="title53" />
+          <button aria-label="닫기" className="dclose">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 5l14 14M5 19 19 5" />
+            </svg>
+          </button>
+        </div>
+        <div id="popcontent" />
+      </dialog>
     </>
   )
 }

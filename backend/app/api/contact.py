@@ -2,6 +2,7 @@ import asyncio
 import json
 import logging
 import os
+from uuid import uuid4
 from datetime import datetime
 
 from fastapi import APIRouter, HTTPException
@@ -30,7 +31,7 @@ async def submit_contact(data: ContactRequest) -> ContactResponse:
     os.makedirs(CONTACT_DIR, exist_ok=True)
 
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    filename = f"{timestamp}_{data.name}.json"
+    filename = f"{timestamp}_{uuid4().hex}.json"
     filepath = os.path.join(CONTACT_DIR, filename)
 
     record = {

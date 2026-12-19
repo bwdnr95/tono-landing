@@ -15,22 +15,23 @@ async def send_slack_notification(data: ContactRequest) -> bool:
         logger.warning("SLACK_WEBHOOK_URL 미설정 — Slack 알림 생략")
         return False
 
-    fields = [
-        f"*이름:* {data.name}",
-        f"*연락처:* {data.phone}",
-    ]
+    fields = []
+    if data.name:
+        fields.append(f"이름  {data.name}")
+    if data.phone:
+        fields.append(f"연락처  {data.phone}")
     if data.email:
-        fields.append(f"*이메일:* {data.email}")
+        fields.append(f"이메일  {data.email}")
     if data.location:
-        fields.append(f"*지역:* {data.location}")
+        fields.append(f"지역  {data.location}")
     if data.propertyType:
-        fields.append(f"*숙소 유형:* {data.propertyType}")
+        fields.append(f"숙소 유형  {data.propertyType}")
     if data.rooms:
-        fields.append(f"*객실 수:* {data.rooms}")
+        fields.append(f"객실 수  {data.rooms}")
     if data.service:
-        fields.append(f"*관심 서비스:* {data.service}")
+        fields.append(f"관심 서비스  {data.service}")
     if data.message:
-        fields.append(f"*메시지:* {data.message}")
+        fields.append(f"메시지  {data.message}")
 
     payload = {
         "text": ":bell: *새 상담 신청이 접수되었습니다!*",
@@ -46,8 +47,8 @@ async def send_slack_notification(data: ContactRequest) -> bool:
             {
                 "type": "section",
                 "text": {
-                    "type": "mrkdwn",
-                    "text": "\n".join(fields),
+                    "type": "plain_text",
+                    "text": "\n".join(fields)[:3000],
                 },
             },
         ],
