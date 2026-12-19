@@ -1,3 +1,4 @@
+import { foundingStory } from '../../site'
 import { useScrollAnimation } from '../../hooks/useScrollAnimation.ts'
 import SectionTag from '../ui/SectionTag.tsx'
 import SectionTitle from '../ui/SectionTitle.tsx'
@@ -24,10 +25,10 @@ export default function About() {
         <div className="about-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '48px', marginTop: '56px', alignItems: 'start' }}>
           <div className="anim">
             <p style={{ fontSize: '0.95rem', color: 'var(--tx-s)', lineHeight: 1.85, fontWeight: 300, marginBottom: '20px' }}>
-              TONO OPERATION은 제주 호텔 현장에서 1,000객실 이상을 직접 운영해온 팀이 만들었습니다. 인력이 부족해 서비스가 무너지고, 운영의 질이 사람에 의해 흔들리는 상황을 수없이 목격했습니다. TONO는 이 한계를 구조로 바꾸기 위해 출발했습니다.
+              {foundingStory} 인력이 부족해 서비스가 무너지고, 운영의 질이 사람에 의해 흔들리는 상황을 수없이 목격했습니다. TONO는 이 한계를 구조로 바꾸기 위해 출발했습니다.
             </p>
             <p style={{ fontSize: '0.95rem', color: 'var(--tx-s)', lineHeight: 1.85, fontWeight: 300, marginBottom: '20px' }}>
-              객실 운영, 레버뉴 매니지먼트, 호텔 브랜딩과 리브랜딩까지 — 7년간 숙박업의 전 과정을 직접 설계하고 운영하면서 하나의 질문이 시작점이 되었습니다. "대형 호텔에서는 당연한 전문 운영 체계가, 왜 중·소규모 숙소에는 없는가?"
+              객실 운영, 레버뉴 매니지먼트, 호텔 브랜딩과 리브랜딩까지 — 숙박업의 전 과정을 직접 설계하고 운영하면서 하나의 질문이 시작점이 되었습니다. "대형 호텔에서는 당연한 전문 운영 체계가, 왜 중·소규모 숙소에는 없는가?"
             </p>
             <div
               style={{

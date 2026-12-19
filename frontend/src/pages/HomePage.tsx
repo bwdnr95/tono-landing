@@ -1,4 +1,4 @@
-import { paths } from '../site'
+import { foundingStory, paths } from '../site'
 function Introduction() {
   return (
     <section id="intro">
@@ -161,7 +161,7 @@ function OperatingScale() {
     <section id="scale" className="scale bound" aria-labelledby="scale-title">
       <div className="scale-grid">
         <div className="scale-total">
-          <h2 id="scale-title">운영 객실</h2>
+          <h2 id="scale-title">현재 운영 객실</h2>
           <p className="scale-count">
             <strong>{totalRooms}</strong>실
           </p>
@@ -314,8 +314,7 @@ function Manifesto() {
           작은 숙소에도.
         </h2>
         <p>
-          토노오퍼레이션은 제주 호텔 현장에서 출발한 팀입니다. 7년간 제주에서 1,000객실 이상의
-          운영을 직접 설계하고 실행했습니다.
+          {foundingStory}
         </p>
         <p>
           예약할 때 손님께 드린 약속을 입실 날 다른 동료가 지킬 수 있도록, 현장의 경험을

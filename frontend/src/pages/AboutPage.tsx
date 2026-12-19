@@ -1,4 +1,4 @@
-import { paths } from '../site'
+import { foundingStory, paths } from '../site'
 function Company() {
   return (
     <section className="about" id="about">
@@ -23,11 +23,11 @@ function Company() {
       <div className="bound pad abouttext origin-story">
         <div>
           <span className="origin-label">TÓNO OPERATION</span>
-          <h2>제주 호텔 현장에서 시작했습니다.</h2>
+          <h2>제주 호텔에서 함께 일했습니다.</h2>
         </div>
         <div>
           <p>
-            토노오퍼레이션은 7년간 제주에서 1,000객실 이상의 운영을 직접 설계하고 실행한 팀입니다.
+            {foundingStory}{' '}
             객실 운영과 레버뉴 매니지먼트부터 호텔 브랜드를 만들고 다시 다듬는 일까지 맡아왔습니다.
           </p>
           <p>
