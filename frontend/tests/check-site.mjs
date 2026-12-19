@@ -104,7 +104,8 @@ if (existsSync('dist-review')) {
     assert.equal(Boolean(scale), p === '/', p + ' shows scale on the review home only')
     if (scale) {
       const rooms = [...scale.matchAll(/<strong>(\d+)<\/strong>실/g)].map((m) => Number(m[1]))
-      assert.deepEqual(rooms, [500, 192, 158, 150])
+      assert(scale.includes('<h2 id="scale-title">계약 실적</h2>'))
+      assert.deepEqual(rooms, [512, 192, 158, 162])
       assert.equal(rooms[0], rooms.slice(1).reduce((sum, n) => sum + n, 0))
       assert.deepEqual([...scale.matchAll(/숙소 (\d+)곳/g)].map((m) => Number(m[1])), [37, 20])
       assert(scale.includes('내부 검토용 수치'))

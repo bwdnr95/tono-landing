@@ -129,11 +129,11 @@ function Introduction() {
   )
 }
 
-// Review figures supplied for the design. The reservation count is the remainder.
-const totalRooms = 500
+// Draft figures for the private homepage review.
 const management = { properties: 37, rooms: 192 }
-const software = { properties: 20, rooms: 150 }
-const reservationRooms = totalRooms - management.rooms - software.rooms
+const reservationRooms = 158
+const software = { properties: 20, rooms: 162 }
+const totalRooms = management.rooms + reservationRooms + software.rooms
 
 const services = [
   {
@@ -161,7 +161,7 @@ function OperatingScale() {
     <section id="scale" className="scale bound" aria-labelledby="scale-title" data-nosnippet="">
       <div className="scale-grid">
         <div className="scale-total">
-          <h2 id="scale-title">토노와 함께하는 객실</h2>
+          <h2 id="scale-title">계약 실적</h2>
           <p className="scale-count">
             <strong>{totalRooms}</strong>실
           </p>
@@ -182,9 +182,7 @@ function OperatingScale() {
           </a>
         ))}
       </div>
-      <p className="scale-basis">
-        내부 검토용 수치 · 예약대행 {reservationRooms}실은 총 {totalRooms}실에서 역산했습니다.
-      </p>
+      <p className="scale-basis">내부 검토용 수치 · 계약 실적 표기 시안</p>
     </section>
   )
 }
