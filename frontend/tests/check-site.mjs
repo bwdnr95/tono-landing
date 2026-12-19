@@ -95,7 +95,7 @@ function checkScale(path, html) {
   const [scale] = sections
   assert(!scale.includes('data-nosnippet'))
   const rooms = [...scale.matchAll(/<strong>(\d+)<\/strong>실/g)].map((m) => Number(m[1]))
-  assert(scale.includes('<h2 id="scale-title">운영 객실</h2>'))
+  assert(scale.includes('<h2 id="scale-title">현재 운영 객실</h2>'))
   assert.deepEqual(rooms, [512, 192, 158, 162])
   assert.equal(rooms[0], rooms.slice(1).reduce((sum, n) => sum + n, 0))
   assert.deepEqual([...scale.matchAll(/숙소 (\d+)곳/g)].map((m) => Number(m[1])), [37, 20])
@@ -109,7 +109,13 @@ for (const anchor of ['pain', 'solution', 'service', 'about', 'contact']) {
 }
 for (const path of ['/', '/about']) {
   const body = data.get(path).split('<main>')[1].split('</main>')[0]
-  assert(body.includes('7년간 제주에서 1,000객실 이상'), path + ' missing team experience')
+  assert.match(
+    body,
+    /토노를 세우기 전, 창업 멤버들은 제주 호텔에서 7년간 함께 일하며 1,000객실 이상/,
+    path + ' must attribute the experience to the founders before they started TONO',
+  )
+  assert(!body.includes('토노오퍼레이션은 7년간'))
+  if (path === '/') assert(!body.match(/<section id="scale"[^>]*>[\s\S]*?<\/section>/)?.[0].includes('1,000객실'))
   assert(body.includes('작은 숙소에도') || body.includes('작은 숙소에서도'))
   assert(!body.includes('169객실') && !body.includes('80.7%'))
 }

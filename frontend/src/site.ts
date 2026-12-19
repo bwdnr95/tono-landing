@@ -1,4 +1,6 @@
 export const origin = 'https://www.tono-operation.com'
+export const foundingStory =
+  '토노를 세우기 전, 창업 멤버들은 제주 호텔에서 7년간 함께 일하며 1,000객실 이상의 운영을 직접 설계하고 실행했습니다.'
 export const paths = {
   home: '/',
   service: '/service',
@@ -72,7 +74,7 @@ export const pages = {
   about: {
     title: '제주 호텔 현장에서 시작한 숙소 운영팀 | 토노오퍼레이션',
     description:
-      '제주 호텔 현장에서 출발한 토노오퍼레이션은 대형 호텔의 전문 운영 체계를 중소 숙소에 맞게 설계합니다. 숙소 위탁운영과 직접 개발한 프로그램 TONO로 손님과의 약속을 이어갑니다.',
+      '토노오퍼레이션의 창업 멤버들이 창업 전 제주 호텔에서 함께 쌓은 경험을 소개합니다. 대형 호텔의 전문 운영 체계를 작은 숙소에도 적용하기 위해 위탁운영을 맡고 TONO를 직접 개발합니다.',
     nav: '토노 소개',
     talk: '상담 문의',
   },
