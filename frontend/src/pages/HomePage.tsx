@@ -161,7 +161,7 @@ function OperatingScale() {
     <section id="scale" className="scale bound" aria-labelledby="scale-title">
       <div className="scale-grid">
         <div className="scale-total">
-          <h2 id="scale-title">계약 실적</h2>
+          <h2 id="scale-title">운영 객실</h2>
           <p className="scale-count">
             <strong>{totalRooms}</strong>실
           </p>

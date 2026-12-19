@@ -95,7 +95,7 @@ function checkScale(path, html) {
   const [scale] = sections
   assert(!scale.includes('data-nosnippet'))
   const rooms = [...scale.matchAll(/<strong>(\d+)<\/strong>실/g)].map((m) => Number(m[1]))
-  assert(scale.includes('<h2 id="scale-title">계약 실적</h2>'))
+  assert(scale.includes('<h2 id="scale-title">운영 객실</h2>'))
   assert.deepEqual(rooms, [512, 192, 158, 162])
   assert.equal(rooms[0], rooms.slice(1).reduce((sum, n) => sum + n, 0))
   assert.deepEqual([...scale.matchAll(/숙소 (\d+)곳/g)].map((m) => Number(m[1])), [37, 20])
