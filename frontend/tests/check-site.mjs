@@ -88,9 +88,22 @@ for (const [p, html] of data) {
     count++
   }
 }
-for (const [path, html] of data) {
-  assert(!html.includes('id="scale"') && !html.includes('계약 실적'), path + ' excludes draft figures')
+function checkScale(path, html) {
+  const sections = html.match(/<section id="scale"[^>]*>[\s\S]*?<\/section>/g) || []
+  assert.equal(sections.length, path === '/' ? 1 : 0, path + ' shows contract results only on home')
+  if (path !== '/') return
+  const [scale] = sections
+  assert(!scale.includes('data-nosnippet'))
+  const rooms = [...scale.matchAll(/<strong>(\d+)<\/strong>실/g)].map((m) => Number(m[1]))
+  assert(scale.includes('<h2 id="scale-title">계약 실적</h2>'))
+  assert.deepEqual(rooms, [512, 192, 158, 162])
+  assert.equal(rooms[0], rooms.slice(1).reduce((sum, n) => sum + n, 0))
+  assert.deepEqual([...scale.matchAll(/숙소 (\d+)곳/g)].map((m) => Number(m[1])), [37, 20])
+  assert(!scale.includes('scale-basis') && !scale.includes('내부 검토용 수치'))
+  for (const slug of ['management', 'reservation', 'software'])
+    assert(scale.includes('href="/service/' + slug + '"'))
 }
+for (const [path, html] of data) checkScale(path, html)
 for (const anchor of ['pain', 'solution', 'service', 'about', 'contact']) {
   assert.equal(data.get('/').split(' id="' + anchor + '"').length, 2, 'legacy home link #' + anchor)
 }
@@ -103,18 +116,7 @@ if (existsSync('dist-review')) {
   assert(existsSync('dist-review/review.html'))
   for (const p of pages) {
     const preview = read(htmlPath(p), 'dist-review')
-    const scale = preview.match(/<section id="scale"[^>]*>([\s\S]*?)<\/section>/)?.[1]
-    assert.equal(Boolean(scale), p === '/', p + ' shows scale on the review home only')
-    if (scale) {
-      const rooms = [...scale.matchAll(/<strong>(\d+)<\/strong>실/g)].map((m) => Number(m[1]))
-      assert(scale.includes('<h2 id="scale-title">계약 실적</h2>'))
-      assert.deepEqual(rooms, [512, 192, 158, 162])
-      assert.equal(rooms[0], rooms.slice(1).reduce((sum, n) => sum + n, 0))
-      assert.deepEqual([...scale.matchAll(/숙소 (\d+)곳/g)].map((m) => Number(m[1])), [37, 20])
-      assert(!scale.includes('scale-basis') && !scale.includes('내부 검토용 수치'))
-      for (const slug of ['management', 'reservation', 'software'])
-        assert(scale.includes('href="/service/' + slug + '"'))
-    }
+    checkScale(p, preview)
     assert(
       preview.includes('content="noindex,nofollow"') && preview.includes('data-preview="true"'),
       p + ' review flags',

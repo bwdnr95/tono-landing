@@ -129,7 +129,7 @@ function Introduction() {
   )
 }
 
-// Draft figures for the private homepage review.
+// Contract figures provided by TONO. Keep separate from the program's active room inventory.
 const management = { properties: 37, rooms: 192 }
 const reservationRooms = 158
 const software = { properties: 20, rooms: 162 }
@@ -158,7 +158,7 @@ const services = [
 
 function OperatingScale() {
   return (
-    <section id="scale" className="scale bound" aria-labelledby="scale-title" data-nosnippet="">
+    <section id="scale" className="scale bound" aria-labelledby="scale-title">
       <div className="scale-grid">
         <div className="scale-total">
           <h2 id="scale-title">계약 실적</h2>
@@ -341,12 +341,12 @@ function Enquiry() {
     </section>
   )
 }
-export default function HomePage({ showScale }: { showScale: boolean }) {
+export default function HomePage() {
   return (
     <>
       <main>
         <Introduction />
-        {showScale && <OperatingScale />}
+        <OperatingScale />
         <Services />
         <FieldNotes />
         <Manifesto />

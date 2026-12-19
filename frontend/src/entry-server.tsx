@@ -156,12 +156,12 @@ export const sitemap = [
   '</urlset>',
   '',
 ].join('\n')
-export function render(template: string, path: string, preview: boolean, localReview = false) {
+export function render(template: string, path: string, preview: boolean) {
   const page = findPage(path)
   if (!page) throw new Error('Unknown page ' + path)
   if (!template.includes('<!--SITE_HEAD-->') || !template.includes('<!--SITE_CONTENT-->'))
     throw new Error('Missing static template markers')
-  const markup = renderToStaticMarkup(<App page={page} showScale={preview && localReview} />)
+  const markup = renderToStaticMarkup(<App page={page} />)
   return template
     .replace('<!--SITE_HEAD-->', () => renderToStaticMarkup(<Head page={page} preview={preview} />))
     .replace(

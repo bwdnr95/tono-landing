@@ -13,7 +13,7 @@ import JejuPage from './pages/JejuPage'
 import AboutPage from './pages/AboutPage'
 import ContactPage from './pages/ContactPage'
 
-const screens: Record<Page, ComponentType<{ showScale: boolean }>> = {
+const screens: Record<Page, ComponentType> = {
   home: HomePage,
   manage: ManagementPage,
   tech: SoftwarePage,
@@ -26,7 +26,7 @@ const screens: Record<Page, ComponentType<{ showScale: boolean }>> = {
   contact: ContactPage,
 }
 
-export default function App({ page, showScale }: { page: Page; showScale: boolean }) {
+export default function App({ page }: { page: Page }) {
   const Screen = screens[page]
   return (
     <>
@@ -35,7 +35,7 @@ export default function App({ page, showScale }: { page: Page; showScale: boolea
       </a>
       <Navigation page={page} />
       <div id="content" tabIndex={-1} />
-      <Screen showScale={showScale} />
+      <Screen />
       <Footer page={page} />
       <dialog className="pop" aria-labelledby="title53">
         <div className="dhead">

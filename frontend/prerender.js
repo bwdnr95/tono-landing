@@ -16,7 +16,7 @@ const { urls, names, sitemap, render } = await import('./dist-ssr/entry-server.j
 if (new Set(urls).size !== urls.length) throw Error('Duplicate public route')
 const template = await readFile(join(outDir, 'index.html'), 'utf8')
 for (const path of urls) {
-  const html = render(template, path, preview, localReview)
+  const html = render(template, path, preview)
   const destination = join(outDir, path.slice(1))
   await mkdir(destination, { recursive: true })
   await writeFile(join(destination, 'index.html'), html)
