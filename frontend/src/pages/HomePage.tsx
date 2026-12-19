@@ -129,7 +129,7 @@ function Introduction() {
   )
 }
 
-// Contract figures provided by TONO. Keep separate from the program's active room inventory.
+// Current service mix supplied by TONO, separate from cumulative team experience.
 const management = { properties: 37, rooms: 192 }
 const reservationRooms = 158
 const software = { properties: 20, rooms: 162 }
@@ -149,7 +149,7 @@ const services = [
     description: '요금 조정부터 예약 확정과 고객 응대까지',
   },
   {
-    label: '프로그램 단독 이용',
+    label: '프로그램 이용',
     href: paths.tech,
     ...software,
     description: '직접 운영하며 TONO로 예약과 정산 관리',
@@ -220,6 +220,15 @@ function Services() {
               <path d="M3 12h17M13 5l7 7-7 7" />
             </svg>
           </a>
+        </details>
+        <details>
+          <summary>제주 펜션 위탁운영을 맡기면 현장에 직접 가야 하나요?</summary>
+          <p>
+            일상적인 운영은 토노가 맡습니다. 손님 응대와 객실 청소, 비품 보충, 시설 정비까지
+            현장에서 처리하고 큰 수선과 투자는 소유주와 상의합니다. 소유주는 TONO에서
+            매출과 지출, 지급예정액을 확인할 수 있습니다.
+          </p>
+          <a className="more80" href={paths.manage}>위탁운영 범위와 정산 보기</a>
         </details>
         <details>
           <summary>우리 숙소에는 어떤 서비스가 맞을까요?</summary>
@@ -298,18 +307,22 @@ function Manifesto() {
   return (
     <section id="about" className="brand80">
       <div className="bound">
-        <p className="eyebrow80">토노오퍼레이션</p>
+        <p className="eyebrow80">TÓNO OPERATION</p>
         <h2>
-          한 번 부탁한 일을
+          대형 호텔의 전문 운영 체계를
           <br />
-          다음 근무자도 알 수 있도록.
+          작은 숙소에도.
         </h2>
         <p>
-          손님에게 약속한 일은 예약에 남깁니다. 준비를 마친 동료가 표시하면, 다음 사람이 그 자리에서
-          이어갑니다. 현장에서 쌓은 노하우를 매일 쓰는 프로그램에 담는 이유입니다.
+          토노오퍼레이션은 제주 호텔 현장에서 출발한 팀입니다. 7년간 제주에서 1,000객실 이상의
+          운영을 직접 설계하고 실행했습니다.
+        </p>
+        <p>
+          예약할 때 손님께 드린 약속을 입실 날 다른 동료가 지킬 수 있도록, 현장의 경험을
+          숙소 운영 프로그램 TONO에 담았습니다.
         </p>
         <a className="more80" href={paths.about}>
-          토노의 환대와 일하는 문화{' '}
+          토노의 시작과 환대의 기준{' '}
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M3 12h17M13 5l7 7-7 7" />
           </svg>

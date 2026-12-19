@@ -314,3 +314,39 @@ body.v80 {
     width: 17px;
   }
 }
+
+.v80 .brand80 .more80 {
+  color: #fff;
+}
+.v80 .brand80 {
+  background-color: rgba(0, 0, 0, .2);
+  background-blend-mode: normal, multiply;
+}
+@media (max-width: 740px) {
+  .v80 .brand80 { background-color: rgba(0, 0, 0, .47); }
+}
+
+.about .origin-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: .1em;
+  margin-bottom: 18px;
+}
+.about .abouttext h2 {
+  max-width: 9em;
+  word-break: keep-all;
+  text-wrap: balance;
+}
+.about .origin-story blockquote {
+  margin: 1.4em 0;
+  font-size: clamp(23px, 2.1vw, 35px);
+  line-height: 1.45;
+  letter-spacing: -.04em;
+  font-weight: 650;
+  word-break: keep-all;
+  text-wrap: balance;
+}
+.about .origin-story p:last-child { margin-bottom: 0; }
+.about .origin-promise { border-top: 1px solid #dedede; }
+.page-about .endcap80 p a { text-decoration: underline; text-underline-offset: .18em; }
