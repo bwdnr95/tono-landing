@@ -89,7 +89,10 @@ for (const [p, html] of data) {
   }
 }
 for (const [path, html] of data) {
-  assert(!html.includes('id="scale"') && !html.includes('내부 검토용 수치'), path + ' excludes draft figures')
+  assert(!html.includes('id="scale"') && !html.includes('계약 실적'), path + ' excludes draft figures')
+}
+for (const anchor of ['pain', 'solution', 'service', 'about', 'contact']) {
+  assert.equal(data.get('/').split(' id="' + anchor + '"').length, 2, 'legacy home link #' + anchor)
 }
 assert.equal(titles.size, pages.length)
 assert.equal(descriptions.size, pages.length)
@@ -108,7 +111,7 @@ if (existsSync('dist-review')) {
       assert.deepEqual(rooms, [512, 192, 158, 162])
       assert.equal(rooms[0], rooms.slice(1).reduce((sum, n) => sum + n, 0))
       assert.deepEqual([...scale.matchAll(/숙소 (\d+)곳/g)].map((m) => Number(m[1])), [37, 20])
-      assert(scale.includes('내부 검토용 수치'))
+      assert(!scale.includes('scale-basis') && !scale.includes('내부 검토용 수치'))
       for (const slug of ['management', 'reservation', 'software'])
         assert(scale.includes('href="/service/' + slug + '"'))
     }

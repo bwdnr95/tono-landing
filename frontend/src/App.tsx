@@ -13,7 +13,7 @@ import JejuPage from './pages/JejuPage'
 import AboutPage from './pages/AboutPage'
 import ContactPage from './pages/ContactPage'
 
-const screens: Record<Page, ComponentType<{ preview: boolean }>> = {
+const screens: Record<Page, ComponentType<{ showScale: boolean }>> = {
   home: HomePage,
   manage: ManagementPage,
   tech: SoftwarePage,
@@ -26,7 +26,7 @@ const screens: Record<Page, ComponentType<{ preview: boolean }>> = {
   contact: ContactPage,
 }
 
-export default function App({ page, preview }: { page: Page; preview: boolean }) {
+export default function App({ page, showScale }: { page: Page; showScale: boolean }) {
   const Screen = screens[page]
   return (
     <>
@@ -35,7 +35,7 @@ export default function App({ page, preview }: { page: Page; preview: boolean })
       </a>
       <Navigation page={page} />
       <div id="content" tabIndex={-1} />
-      <Screen preview={preview} />
+      <Screen showScale={showScale} />
       <Footer page={page} />
       <dialog className="pop" aria-labelledby="title53">
         <div className="dhead">

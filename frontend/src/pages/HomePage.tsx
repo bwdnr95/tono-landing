@@ -182,15 +182,14 @@ function OperatingScale() {
           </a>
         ))}
       </div>
-      <p className="scale-basis">내부 검토용 수치 · 계약 실적 표기 시안</p>
     </section>
   )
 }
 
 function Services() {
   return (
-    <section className="decision80 bound">
-      <div>
+    <section id="service" className="decision80 bound">
+      <div id="pain">
         <p className="eyebrow80">서비스 비교</p>
         <h2>
           어디까지 맡길지
@@ -242,7 +241,7 @@ function Services() {
 
 function FieldNotes() {
   return (
-    <section className="field80 mist">
+    <section id="solution" className="field80 mist">
       <div className="bound">
         <p className="eyebrow80">토노가 일하는 방식</p>
         <h2>공간을 바꿀 때도, 예약을 받을 때도.</h2>
@@ -297,7 +296,7 @@ function FieldNotes() {
 
 function Manifesto() {
   return (
-    <section className="brand80">
+    <section id="about" className="brand80">
       <div className="bound">
         <p className="eyebrow80">토노오퍼레이션</p>
         <h2>
@@ -322,7 +321,7 @@ function Manifesto() {
 
 function Enquiry() {
   return (
-    <section className="endcap80 bound">
+    <section id="contact" className="endcap80 bound">
       <h2>
         지금 가장 고민되는
         <br /> 일이 무엇인가요?
@@ -342,12 +341,12 @@ function Enquiry() {
     </section>
   )
 }
-export default function HomePage({ preview }: { preview: boolean }) {
+export default function HomePage({ showScale }: { showScale: boolean }) {
   return (
     <>
       <main>
         <Introduction />
-        {preview && <OperatingScale />}
+        {showScale && <OperatingScale />}
         <Services />
         <FieldNotes />
         <Manifesto />

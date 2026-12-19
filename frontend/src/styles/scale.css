@@ -1,5 +1,5 @@
 .scale {
-  padding: clamp(52px, 5.9vw, 94px) 0 clamp(32px, 3vw, 50px);
+  padding: clamp(52px, 5.9vw, 94px) 0;
   border-bottom: 1px solid var(--line);
   scroll-margin-top: 86px;
 }
@@ -73,12 +73,6 @@
   font-size: clamp(14px, 1.04vw, 16px);
   text-wrap: balance;
 }
-.scale-basis {
-  color: #6a6d72;
-  font-size: 13px;
-  line-height: 1.6;
-  margin-top: 34px;
-}
 @media (max-width: 1000px) and (min-width: 761px) {
   .scale-grid {
     grid-template-columns: 0.92fr 1fr 1fr 1fr;
@@ -146,9 +140,5 @@
   .scale-work {
     font-size: clamp(12px, 3.46vw, 15px);
     line-height: 1.5;
-  }
-  .scale-basis {
-    margin-top: 12px;
-    font-size: 12px;
   }
 }
