@@ -1,4 +1,5 @@
 import topics from './topics.json'
+import { contactChannel } from './channel'
 import { pages, paths } from '../site'
 
 const byId = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T
@@ -152,7 +153,7 @@ finish.onclick = async () => {
       finish.textContent = '신청 중…'
       const res = await fetch('/api/contact', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'X-Tono-Source': contactChannel },
         body: JSON.stringify(pending),
         signal: AbortSignal.timeout(25000),
       })

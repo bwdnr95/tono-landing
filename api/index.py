@@ -14,7 +14,7 @@ from email.mime.text import MIMEText
 
 import gspread
 import httpx
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
@@ -309,8 +309,15 @@ async def function_health():
     return {"status": "ok"}
 
 
+_CHANNELS = {"google", "naver", "chatgpt", "instagram", "daangn", "other"}
+_SERVICES = {"위탁운영": "manage", "운영 프로그램": "tech", "예약대행": "book", "숙소 리브랜딩": "renew"}
+
+
+@app.post("/", response_model=ContactResponse)
 @app.post("/api/contact", response_model=ContactResponse)
-async def submit_contact(data: ContactRequest) -> ContactResponse:
+async def submit_contact(
+    data: ContactRequest, x_tono_source: str = Header(default="unknown"),
+) -> ContactResponse:
     if os.getenv("VERCEL_ENV") == "preview":
         raise HTTPException(status_code=403, detail="미리보기에서는 실제 접수를 받지 않습니다.")
 
@@ -342,9 +349,8 @@ async def submit_contact(data: ContactRequest) -> ContactResponse:
             detail="상담 신청 알림 전송에 실패했습니다. 이메일 또는 전화로 문의해주세요.",
         )
 
+    # Log only fixed categories after acceptance. Never log contact fields or raw headers.
+    channel = x_tono_source if x_tono_source in _CHANNELS else "unknown"
+    service = _SERVICES.get(data.service.partition(" · ")[0], "unknown")
+    print(json.dumps({"event": "consultation_accepted", "channel": channel, "service": service}))
     return ContactResponse(success=True, message="상담 신청이 접수되었습니다.")
-
-
-@app.post("/", response_model=ContactResponse)
-async def submit_contact_function(data: ContactRequest) -> ContactResponse:
-    return await submit_contact(data)

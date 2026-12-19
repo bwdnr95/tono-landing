@@ -40,6 +40,25 @@ class Consultation(unittest.TestCase):
                 slack.return_value = False
                 self.assertEqual(client.post("/api/contact", json=form).status_code, 503)
 
+    def test_accepted_channel_uses_only_known_categories(self):
+        with patch.dict(os.environ, {"VERCEL_ENV": "test", "CONTACT_NOTIFICATION_REQUIRED": "true"}), \
+             patch.object(handler, "send_slack_notification", AsyncMock(return_value=True)) as slack, \
+             patch.object(handler, "send_confirmation_email", AsyncMock(return_value=False)), \
+             patch.object(handler, "append_to_sheet", AsyncMock()), patch.object(handler, "print", create=True) as output:
+            client = TestClient(handler.app)
+            form = {"email": "qa@example.com", "service": "예약대행 · 세부 문의", "message": "비공개"}
+            for route in ("/api/contact", "/"):
+                response = client.post(route, json=form, headers={"X-Tono-Source": "chatgpt"})
+                self.assertEqual(response.status_code, 200)
+                output.assert_called_once_with('{"event": "consultation_accepted", "channel": "chatgpt", "service": "book"}')
+                output.reset_mock()
+            client.post("/", json={**form, "service": "개인정보"}, headers={"X-Tono-Source": "qa@example.com"})
+            output.assert_called_once_with('{"event": "consultation_accepted", "channel": "unknown", "service": "unknown"}')
+            output.reset_mock()
+            slack.return_value = False
+            self.assertEqual(client.post("/", json=form).status_code, 503)
+            output.assert_not_called()
+
     def test_preview_block(self):
         with patch.dict(os.environ, {"VERCEL_ENV": "preview"}), \
              patch.object(handler, "send_slack_notification", AsyncMock()) as slack, \

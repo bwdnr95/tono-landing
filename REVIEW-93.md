@@ -35,6 +35,26 @@
 - 운영 도메인에서 새 XML을 확인한 후 [Google 사이트맵 안내](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap?hl=ko)와 [네이버 사이트맵 안내](https://searchadvisor.naver.com/guide/request-feed)에 따라 기존 등록 상태와 최근 읽기 오류를 점검한다. 제출 주소는 `https://www.tono-operation.com/sitemap.xml`이다.
 - 7일 및 28일 후 기존 네 주소와 신규 여섯 주소의 검색 유입, 브랜드 언급, 공식 사이트 인용, 사업별 유효 상담을 나눠 비교한다. 점검일은 순위 반영 기한을 뜻하지 않는다.
 
+## 상담 유입 확인
+
+홈의 `#pain`, `#solution`, `#service`, `#about`, `#contact` 링크를 유지한다. 계약 실적 시안은 로컬 검토 화면에만 나타난다. 일반 빌드와 Vercel 미리보기에는 포함하지 않는다.
+
+배포 후 Vercel의 API 로그에서 `consultation_accepted`를 찾아 `channel`과 `service` 조합별로 접수 건수를 센다. 알림 실패로 접수가 거절되거나 미리보기로 끝나면 이 이벤트는 기록되지 않는다. 실제 문의를 완료한 건수이며 중복 이용자를 합치거나 계약 체결을 판별하지 않는다.
+
+| 항목 | 기록 기준 |
+| --- | --- |
+| 유입 | google, naver, chatgpt, instagram, daangn을 구분한다. 다른 사이트는 other, 출처 미제공 또는 저장 제한은 unknown이다. |
+| 상담 | manage 위탁운영, book 예약대행, tech 운영 프로그램, renew 리브랜딩, unknown 미정 |
+| 범위 | 허용된 utm_source가 우선이며 그 외에는 직전 사이트의 도메인으로 분류한다. 같은 탭의 내부 이동 동안 채널명을 유지한다. Google 일반 검색과 AI 요약 유입은 분리할 수 없다. |
+| 데이터 | 새 집계 로그에는 정해진 이벤트명과 채널, 분야만 넣는다. 원본 링크, 검색어, 상담 내용, 연락처는 제외한다. 별도 분석 도구를 연결하지 않는다. |
+
+프로필에 링크를 설정할 때 사용할 주소다. 검색 대표 주소와 사이트맵에는 매개변수를 넣지 않는다.
+
+- 당근 [홈페이지](https://www.tono-operation.com/?utm_source=daangn)
+- 네이버 [홈페이지](https://www.tono-operation.com/?utm_source=naver)
+- 인스타그램 [홈페이지](https://www.tono-operation.com/?utm_source=instagram)
+- ChatGPT [홈페이지](https://www.tono-operation.com/?utm_source=chatgpt.com)
+
 ## 개발과 확인 명령
 
 `frontend`에서 `npm ci` 후 아래 순서로 실행한다.

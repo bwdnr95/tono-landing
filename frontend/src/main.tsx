@@ -1,6 +1,7 @@
 // Pages arrive as complete HTML. Only interactive controls need client code.
 import './index.css'
 import './interactions/site.js'
+import './interactions/channel'
 
 const page = document.body.dataset.page
 if (page === 'tech' || page === 'manage') void import('./interactions/preview.js')
