@@ -1,0 +1,146 @@
+/* Enter the room first, then bring the working screen into the same frame. */
+@keyframes tono-intro {
+  from {
+    opacity: 0.45;
+    transform: translateY(14px);
+  }
+}
+@keyframes tono-room {
+  from {
+    transform: scale(1.065);
+  }
+}
+@keyframes tono-device {
+  from {
+    translate: 0 12%;
+    opacity: 0.32;
+  }
+}
+@keyframes tono-frame {
+  from {
+    clip-path: inset(0 0 18% 0 round 12px);
+    opacity: 0.6;
+  }
+  to {
+    clip-path: inset(0 round 12px);
+    opacity: 1;
+  }
+}
+@keyframes tono-depth {
+  to {
+    translate: 0 -7%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page-home #intro h1,
+  .page-home .promise80,
+  .ownerCopy h1,
+  .productCopy h1,
+  .open90 h1,
+  .lead91 h1,
+  .quotehero h1,
+  .lead80 h1,
+  #local80 #start h1 {
+    animation: tono-intro 600ms var(--ease) backwards;
+  }
+  .page-home .promise80 {
+    animation-delay: 80ms;
+  }
+  .quotehero,
+  .first87 .ownerHero {
+    overflow: clip;
+  }
+  .page-home .art .place > img,
+  .first87 .heroPhoto,
+  .first87 .scenery,
+  .hero90 figure > img,
+  .scene91 > img,
+  .quotehero > img {
+    animation: tono-room 1s var(--ease) backwards;
+  }
+  /* Use individual translate so the phone retains its horizontal centering. */
+  .page-home .art .duet,
+  .first87 .timelineFrame .calendar {
+    animation: tono-device 600ms var(--ease) 120ms backwards;
+  }
+  @supports (animation-timeline: view()) and (animation-range: exit 0% exit 100%) {
+    .page-home .art .product {
+      view-timeline-name: --device;
+    }
+    .page-home .art .duet > :is(.laptop, .phone) {
+      animation: tono-depth linear both;
+      animation-timeline: --device;
+      animation-range: exit 0% exit 100%;
+    }
+  }
+
+  [data-enter='frame'] {
+    animation: tono-frame 600ms var(--ease) backwards;
+  }
+  [data-enter='copy'] {
+    animation: tono-intro 600ms var(--ease) backwards;
+  }
+  .pair80 a + a > [data-enter],
+  .trip91 figure + figure [data-enter] {
+    animation-delay: 80ms;
+  }
+  [data-enter]:is(:focus-visible, :focus-within),
+  a:focus-visible > [data-enter] {
+    animation: none;
+  }
+
+  .v80 :is(.talk, .black80, .first87 .pill, .circle) {
+    transition: transform 160ms var(--ease), background-color 160ms ease;
+  }
+  .v80 :is(.talk, .black80, .first87 .pill, .circle):active {
+    transform: scale(0.97);
+  }
+  /* Keep native open/close, keyboard focus and the hidden states intact. */
+  .v80 dialog[open],
+  .v80 .showcase .proof:not([hidden]),
+  .v80 .guide80 details[open] > :not(summary) {
+    transition: opacity 200ms ease, translate 200ms var(--ease);
+    @starting-style {
+      opacity: 0;
+      translate: 0 8px;
+    }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  #top nav a {
+    position: relative;
+  }
+  #top nav a::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 5px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 200ms var(--ease);
+  }
+  #top nav a:hover::after {
+    transform: scaleX(1);
+  }
+  .direct80 b svg,
+  .art .caption svg {
+    transition: transform 200ms var(--ease);
+  }
+  .direct80 a:hover b svg {
+    transform: translateX(3px);
+  }
+  .art > a:hover .caption svg {
+    transform: translate(2px, -2px);
+  }
+  .art .place img,
+  .scene91 > img {
+    transition: scale 500ms var(--ease);
+  }
+  .art .place:hover img,
+  .scene91:hover > img {
+    scale: 1.035;
+  }
+}

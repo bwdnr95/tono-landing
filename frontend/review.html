@@ -10,6 +10,9 @@ section button{padding:0;width:33px}select{background-color:#333538;color:white;
 main{height:calc(100dvh - 56px);width:100%;display:flex;align-items:center;justify-content:center;position:relative}.frame{position:relative;overflow:hidden;background:white;box-shadow:0 5px 28px #21232612}iframe{display:block;position:absolute;top:0;left:0;transform-origin:0 0;border:0;background:white}
 @media(max-width:940px){header{display:flex;justify-content:space-between;padding:0 10px;gap:4px}header b{display:none}}
 @media(max-width:550px){header{padding:0 7px;height:49px}main{height:calc(100dvh - 49px)}#top{display:none}section{flex:1;min-width:0}header section{gap:0}section button{width:28px;flex:none}section label{flex:1;max-width:195px}select{width:100%;font-size:12px;padding-left:8px}button{padding:0 9px;font-size:12px}nav button{font-size:12px}label svg{right:4px}}@media(max-width:350px){section button:first-child{display:none}button{padding:0 7px}}
+#replay{gap:5px;margin-left:8px}#replay[hidden]{display:none}
+@media(max-width:1080px){#replay span{display:none}#replay{padding:0 8px;margin:0}}
+@media(max-width:550px){header section label{min-width:0}header section{min-width:0}}
 </style></head><body>
 <header><b>TONO OPERATION<small>배포 전 검토</small></b>
 <section aria-label="페이지 이동">
@@ -17,7 +20,7 @@ main{height:calc(100dvh - 56px);width:100%;display:flex;align-items:center;justi
 <label><select id="picker" aria-label="전체 페이지"></select><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></label>
 <button type="button" id="next" aria-label="다음 페이지"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
 </section>
-<nav aria-label="화면 크기"><button data-mode="pc">PC</button><button data-mode="mobile">모바일</button><button id="top" aria-label="맨 위로"><svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>맨 위로</button></nav>
+<nav aria-label="화면 크기"><button data-mode="pc">PC</button><button data-mode="mobile">모바일</button><button type="button" id="replay" aria-label="첫 화면 다시 보기" title="첫 화면 다시 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 6M4 4v7h7"/></svg><span>다시 보기</span></button><button id="top" aria-label="맨 위로"><svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>맨 위로</button></nav>
 </header><main><div class="frame"><iframe sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms" title="토노오퍼레이션 실제 개발본"></iframe></div></main>
 <script>
 
@@ -40,12 +43,18 @@ function show(url){iframe.src=url;pick.value=url}
 iframe.addEventListener('load',()=>{
  const current=iframe.contentWindow.location.pathname.replace(/\/$/,'')||'/'
  if(routes.includes(current))pick.value=current
+ q('#replay').hidden=current==='/contact'
 })
 pick.onchange=()=>show(pick.value)
 function step(n){show(routes[(routes.indexOf(pick.value)+n+routes.length)%routes.length])}
 q('#prev').onclick=()=>step(-1)
 q('#next').onclick=()=>step(1)
-q('#top').onclick=()=>iframe.contentWindow.scrollTo({top:0,behavior:'smooth'})
+q('#replay').onclick=()=>{
+ if(pick.value==='/contact')return
+ iframe.contentWindow.scrollTo(0,0)
+ show(pick.value)
+}
+q('#top').onclick=()=>iframe.contentWindow.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})
 for(const button of document.querySelectorAll('[data-mode]'))button.onclick=()=>{
  const win=iframe.contentWindow
  const current=[...iframe.contentDocument.querySelectorAll('main section,footer')].filter(e=>e.getBoundingClientRect().top<win.innerHeight/3).at(-1)

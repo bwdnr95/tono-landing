@@ -6,6 +6,7 @@
 @import './styles/contact.css';
 @import './styles/finish.css';
 @import './styles/scale.css';
+@import './styles/motion.css';
 
 .skip {
   position: absolute;
