@@ -3,12 +3,18 @@ function Introduction() {
   return (
     <section id="intro">
       <div className="hero">
+        <p className="staytech" lang="en">
+          STAYTECH
+        </p>
         <h1>
           <span>좋은 환대를</span> <span>우연에 맡기지 않습니다.</span>
         </h1>
         <p className="promise80">
-          <span>토노오퍼레이션은 숙박 자산을 운영하고,</span>{' '}
-          <span>그 경험과 노하우를 토대로 프로그램 ‘TONO’를 직접 만듭니다.</span>
+          <span>토노오퍼레이션은 데이터에 기반해 숙박 자산을 운영하고,</span>{' '}
+          <span>
+            현장의 경험과 노하우를 담아{' '}
+            <span>숙소 운영 프로그램 ‘TONO’를 직접 개발합니다.</span>
+          </span>
         </p>
         <div className="direct80" aria-label="사업별 상세">
           <a href={paths.manage}>
@@ -141,11 +147,15 @@ function Services() {
         </a>
       </div>
       <div className="guide80">
-        <details>
+        <details id="about-tono">
           <summary>토노오퍼레이션과 TONO는 어떻게 다른가요?</summary>
           <p>
-            토노오퍼레이션은 숙박 자산을 운영하고 숙소를 리브랜딩하는 회사입니다. TONO는 현장에서 쌓은 운영
-            노하우를 담아 직접 개발한 숙소 운영 프로그램입니다. 위탁 없이 프로그램만 도입할 수도 있습니다.
+            토노오퍼레이션은 숙박 자산의 사업성 분석부터 공간 기획, 리브랜딩, 판매 전략, 위탁운영까지 아우르는{' '}
+            <strong>숙박 자산 운영 전문기업</strong>입니다.
+          </p>
+          <p>
+            TONO는 토노오퍼레이션이 실제 운영 현장에서 축적한 데이터와 노하우를 바탕으로 직접 개발한{' '}
+            <span>숙소 운영 프로그램</span>입니다. 위탁운영 없이 프로그램만 독립적으로 도입할 수 있습니다.
           </p>
           <a className="more80" href={paths.tech}>
             운영 프로그램 보기{' '}

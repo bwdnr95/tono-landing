@@ -1,5 +1,39 @@
-.page-home .promise80 span:last-child {
+.page-home #intro .hero {
+  padding-top: clamp(30px, 3.4vw, 64px);
+}
+.page-home .staytech {
+  margin-bottom: clamp(12px, 1.1vw, 18px);
+  color: var(--brand);
+  font-size: clamp(11px, 0.96vw, 15px);
+  line-height: 1.25;
+  font-weight: 670;
+  letter-spacing: 0.17em;
+  padding-left: 0.17em;
+}
+.page-home .promise80 > span {
+  display: block;
   text-wrap: balance;
+}
+.page-home #about-tono p {
+  text-wrap: pretty;
+}
+.page-home #about-tono p + p {
+  margin-top: 0.85em;
+}
+.page-home #about-tono :is(strong, span) {
+  white-space: nowrap;
+}
+.page-home #about-tono strong {
+  color: var(--ink);
+  font-weight: 650;
+}
+@media (max-width: 760px) {
+  .page-home #intro .hero {
+    padding-top: 25px;
+  }
+  .page-home .promise80 {
+    font-size: clamp(13px, 3.85vw, 19px);
+  }
 }
 body.v80 {
   --deep: #835845;
