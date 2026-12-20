@@ -67,5 +67,6 @@ addEventListener('hashchange',()=>{
  if((next==='pc'||next==='mobile')&&next!==mode) q('[data-mode="'+next+'"]').click()
 })
 addEventListener('resize',size);size()
-show(new URLSearchParams(location.search).get('section')==='scale' ? '/#scale' : '/')
+const section=new URLSearchParams(location.search).get('section')
+show(section==='scale' ? '/#scale' : section==='manage' ? '/service/management' : '/')
 </script></body></html>

@@ -79,6 +79,63 @@ for (const [p, html] of data) {
       graph.some((x) => x['@type'] === 'BreadcrumbList' && x.itemListElement.at(-1).item === url),
       'breadcrumbs',
     )
+  if (p === '/service/management') {
+    const service = graph.find((x) => x['@id'] === url + '#page').mainEntity
+    const body = html.split('<main>')[1].split('</main>')[0]
+    const heading = body.match(/<h1[^>]*>(.*?)<[/]h1>/)?.[1]
+    test(heading?.includes('숙소 위탁운영'), 'management heading')
+    test(title.includes('위탁운영') && title.includes('호텔') && title.includes('펜션'), 'owner searches')
+    for (const source of ['/', '/service']) {
+      const main = data.get(source).match(/<main[^>]*>(.*?)<[/]main>/s)?.[1]
+      test(main?.includes('href="/service/management"'), 'inbound link from ' + source)
+    }
+    test(service['@type'] === 'Service' && service['@id'] === url + '#subject', 'service identity')
+    test(service.provider['@id'] === host + '/#organization', 'service provider')
+    test(
+      service.description === desc && html.includes('property="og:description" content="' + desc + '"'),
+      'shared summary',
+    )
+    test(service.availableChannel.serviceUrl === host + '/contact?service=manage', 'consultation URL')
+    for (const type of ['호텔', '리조트', '생활숙박시설', '펜션', '독채', '풀빌라']) {
+      test(body.includes(type) && service.audience.audienceType.includes(type), type)
+    }
+    test(body.includes('제주·부산') && body.includes('전국 어디서든 상담'), 'regional scope')
+    test(body.includes('토노를 세우기 전, 창업 멤버들은 제주 호텔에서'), 'founders before company')
+    const hotel = body.split('id="hotel-operations"')[1]?.split('</section>')[0]
+    const pension = body.split('id="pension-operations"')[1]?.split('</section>')[0]
+    for (const [section, subject, terms] of [
+      [hotel, '호텔·리조트 위탁운영', ['채널별', '프런트', '손익', '계약 양도·양수', '판매·정산 권한', '자체 개발한', 'TONO', '자동화', '인건비', '영업이익']],
+      [pension, '독채·펜션 위탁운영', ['총액', '객실별', '입실 전', '시설 관리', 'TONO']],
+    ]) {
+      test(section?.includes('href="/contact?service=manage&amp;topic=' + subject + '"'), subject)
+      for (const term of terms) test(section.includes(term), subject + ' ' + term)
+    }
+    for (const id of ['hotel-operations', 'pension-operations', 'handover'])
+      test(body.includes('href="#' + id + '"'), 'shortcut to ' + id)
+    const hotelLead = hotel.split('class="operationsLead">')[1]?.split('</p>')[0]
+    for (const term of ['TONO', '자동화', '인건비', '영업이익'])
+      test(hotelLead?.includes(term) && desc.includes(term), 'hotel summary ' + term)
+    for (const word of ['월간 경영보고서', '시연용 수치', '평균 객실 단가', '영업이익률', 'RevPAR', '인건비율', 'data-nosnippet'])
+      test(hotel.includes(word), 'monthly report ' + word)
+    for (const word of ['일상으로 돌아가실 수 있도록', '현장 매뉴얼', 'TONO 객실 점검표', '/media/tech-d004026c.jpeg'])
+      test(pension.includes(word), 'field manual ' + word)
+    test((pension.match(/<figure id="manual-/g) || []).length === 4, 'four rooms')
+    test(body.includes('선수금') && body.includes('미수금'), 'existing reservation settlement')
+    const topics = JSON.parse(read('src/interactions/topics.json', '.')).manage
+    for (const [query, topic] of [
+      ['제주 호텔 위탁운영', '호텔·리조트 위탁운영'],
+      ['제주 펜션 위탁운영', '독채·펜션 위탁운영'],
+    ]) {
+      const answer = body.split('<details>').map((part) => part.split('</details>')[0])
+        .find((part) => part.includes('<summary>' + query))
+      test(
+        answer?.includes('<p>') && answer.includes('href="/contact?service=manage&amp;topic=' + topic + '"'),
+        query,
+      )
+      test(topics.some(([name]) => name === topic), 'registered topic ' + topic)
+    }
+    test(body.includes('href="/contact?service=manage&amp;topic=현장 관리와 위탁 범위"'), 'handover enquiry')
+  }
   for (const a of html.matchAll(/ (?:href|src)="([^"]+)"/g)) {
     const target = new URL(a[1].replaceAll('&amp;', '&'), url)
     if (target.origin !== host) continue

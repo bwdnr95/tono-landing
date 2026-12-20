@@ -1,0 +1,270 @@
+.v80 .operationsJumps {
+  display: flex;
+  justify-content: center;
+  gap: clamp(24px, 5vw, 80px);
+  padding-block: 27px;
+  border-bottom: 1px solid var(--line);
+}
+.v80 .operationsJumps a {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  font-size: clamp(16px, 1.23vw, 20px);
+  font-weight: 660;
+  letter-spacing: -.036em;
+}
+.v80 .operationsJumps span {
+  font-size: .88em;
+  color: #666970;
+  font-weight: 490;
+}
+.v80 .operationsJumps a:hover,
+.v80 .operationsJumps a:hover span {color: #925c43}
+.v80 :is(.propertyOps, .handover) {
+  scroll-margin-top: var(--header87);
+}
+.v80 .propertyOps {
+  grid-template-columns: .91fr 1.09fr;
+  grid-template-rows: auto auto;
+  align-content: center;
+  gap: 25px clamp(48px, 7vw, 120px);
+  padding-block: clamp(68px, 6.7vw, 118px);
+}
+.v80 .operationsCopy {
+  align-self: end;
+  text-wrap: pretty;
+}
+.v80 .operationsCopy p:not(.eyebrow80) {
+  color: #4c5056;
+  font-size: clamp(16px, 1.29vw, 22px);
+  line-height: 1.68;
+  letter-spacing: -.028em;
+  margin-top: 17px;
+}
+.v80 .operationsCopy p.operationsLead {
+  font-weight: 570;
+  font-size: clamp(19px, 1.55vw, 26px);
+  line-height: 1.55;
+  color: var(--ink);
+  letter-spacing: -.038em;
+  margin-block: 22px;
+}
+.v80 .propertyOps .black80 {justify-self: start}
+.propertyOps > article {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: center;
+  min-width: 0;
+}
+.propertyOps h3 {
+  margin: 0;
+  font-size: clamp(22px, 1.76vw, 30px);
+  line-height: 1.32;
+  font-weight: 665;
+  letter-spacing: -.05em;
+}
+.propertyOps :is(.reportHeading,.fieldHeading) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.propertyOps :is(.reportHeading,.fieldHeading) p {
+  font-size: clamp(14px, 1.02vw, 17px);
+  margin-top: 4px;
+  color: #67696e;
+}
+.monthlySheet {
+  --sheet-pad: clamp(25px, 2.55vw, 44px);
+  border: 1px solid #e0dfdc;
+  border-radius: 18px;
+  box-shadow: 0 14px 40px -18px #40342521;
+  padding: var(--sheet-pad);
+  font-variant-numeric: tabular-nums;
+}
+.reportHeading img {width: clamp(80px, 7vw, 114px)}
+.monthlySheet :is(dl,dt,dd,h4) {margin: 0}
+.monthlySheet .resultLine {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-block: 1px solid #dddcd8;
+  padding-block: clamp(18px, 1.72vw, 32px);
+  margin-top: 24px;
+}
+.resultLine span, .monthlySheet dt {
+  font-size: clamp(14px, 1.06vw, 17px);
+  color: #62646a;
+  line-height: 1.5;
+}
+.resultLine strong {
+  display: block;
+  margin-top: 4px;
+  font-weight: 650;
+  font-size: clamp(36px, 3.25vw, 55px);
+  line-height: 1.11;
+  letter-spacing: -.046em;
+}
+.resultLine strong small {
+  font-size: .57em;
+  margin-left: .22em;
+  font-weight: 620;
+}
+.resultLine dl {display: grid;gap: 7px}
+.resultLine dl > div {
+  display: flex;
+  gap: clamp(18px, 2.5vw, 50px);
+  align-items: baseline;
+  justify-content: space-between;
+}
+.resultLine dd {font-weight: 620;font-size: clamp(16px, 1.26vw, 21px)}
+.monthlySheet .roomFigures {
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  padding-block: 20px;
+}
+.roomFigures dd {
+  font-weight: 625;
+  font-size: clamp(19px, 1.55vw, 26px);
+  line-height: 1.4;
+  margin-top: 4px;
+  letter-spacing: -.04em;
+}
+.propertyOps details {border-top: 1px solid #e4e4e2}
+.propertyOps summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 16px;
+  min-height: 58px;
+  gap: 8px;
+  font-weight: 620;
+  letter-spacing: -.025em;
+  font-size: clamp(15px, 1.12vw, 19px);
+  list-style: none;
+  cursor: pointer;
+}
+.propertyOps summary:focus-visible {outline: 2px solid #936247;outline-offset: 3px}
+.propertyOps summary::-webkit-details-marker {display:none}
+.propertyOps summary::after {height:15px;flex-basis:15px}
+.propertyOps details p {padding-right:0;margin:0;max-width: none}
+.propertyOps details[open] {padding-bottom: 14px}
+.monthlySheet table {width: 100%;border-collapse: collapse;text-align: right;font-size: clamp(14px, 1.09vw, 18px)}
+.monthlySheet table caption {text-align: right;font-size: 13px;color: #60636a;margin: 0 0 6px}
+.monthlySheet :is(th,td) {padding: 8px 5px; border-bottom: 1px solid #e8e7e5}
+.monthlySheet th {font-weight: 550}
+.monthlySheet tr > :first-child {text-align: left;padding-left: 0}
+.monthlySheet tr > :last-child {padding-right: 0}
+.monthlySheet tfoot :is(th,td) {border-top: 1px solid #999; font-weight: 670}
+.propertyOps details p, .reportNote p {
+  font-size: clamp(14px, 1.1vw, 18px);
+  color: #505359;
+  line-height: 1.65;
+  letter-spacing: -.025em;
+  text-wrap: pretty;
+}
+.monthlySheet details p {margin-top: 12px}
+.monthlySheet .reportNote {
+  margin: 5px calc(-1 * var(--sheet-pad)) calc(-1 * var(--sheet-pad));
+  padding: 22px var(--sheet-pad) 26px;
+  background: #f8f6f3;
+  border-radius: 0 0 18px 18px;
+}
+.monthlySheet .reportNote h4 {
+  font-weight: 640;
+  color: #80533e;
+  font-size: clamp(15px, 1.1vw, 19px);
+  margin-bottom: 5px;
+}
+.fieldHeading {margin-bottom: 18px}
+.fieldArrows {display: flex;gap: 8px}
+.fieldArrows button {
+  border: 1px solid #dadadd;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+}
+.fieldArrows button:hover {background: var(--mist)}
+.fieldPhotos {touch-action: pan-y pinch-zoom}
+.fieldPhotos img {
+  display: block;
+  border-radius: 14px;
+  width: 100%;
+  aspect-ratio: 1.82;
+  height: auto;
+  object-fit: cover;
+}
+#manual-living img {object-position: 50% 49%}
+#manual-bedroom img {object-position: 50% 44%}
+#manual-window img {object-position: 50% 57%}
+#manual-terrace img {object-position: 50% 51%}
+.fieldPhotos figcaption {
+  font-size: clamp(15px, 1.2vw, 19px);
+  line-height: 1.6;
+  min-height: 3.2em;
+  margin-top: 16px;
+  color: #43464b;
+}
+.fieldPhotos figcaption strong {margin-right: .8em;color: var(--ink);font-weight: 660}
+.fieldSelect {display: flex;align-items: center;gap: 22px;margin: 2px 0 12px}
+.fieldSelect button {
+  min-height: 44px;
+  font-weight: 540;
+  font-size: clamp(15px, 1.1vw, 18px);
+  color: #67696e;
+  border-bottom: 2px solid transparent;
+}
+.fieldSelect button[aria-pressed=true] {font-weight: 660;color: #825039;border-color: #925d43}
+.inspection figure {margin-top: 14px}
+.inspection figure img {width: 100%;max-width: 520px;margin-inline: auto}
+.inspection figcaption {color:#60636a;font-size: 13px;text-align: center;margin-top: 10px}
+@media (max-width: 980px) {
+  .v80 .propertyOps {column-gap: 34px;grid-template-columns: .90fr 1.10fr}
+  .monthlySheet {--sheet-pad: 18px}
+  .v80 .operationsJumps a {flex-direction:column;gap:1px;align-items:center}
+  .v80 .operationsJumps {justify-content:space-around;gap:10px}
+}
+@media (max-width: 760px) {
+  .v80 .operationsJumps {padding-block: 18px}
+  .v80 .operationsJumps a {font-size: 14.5px}
+  .v80 .operationsJumps span {font-size: 13px}
+  .v80 .propertyOps {padding-block:48px}
+  .v80 .operationsCopy p.operationsLead {margin-block: 17px}
+  .v80 .propertyOps > article {margin-top: 28px}
+  .v80 .propertyOps .black80 {margin-top: 24px;font-size: 15px}
+  .propertyOps h3 {font-size:21px}
+  .fieldPhotos img {aspect-ratio:1.38}
+  .fieldPhotos figcaption {min-height: 3.2em;margin-top: 12px}
+  .fieldSelect {margin:0 0 8px;gap:0;justify-content:space-around}
+  .fieldSelect button {min-width: 48px}
+  .fieldArrows {gap:6px}
+  .fieldArrows button {width: 38px;height: 38px}
+  .roomFigures dd {font-size: 18px}
+  .monthlySheet .reportNote {padding-block:18px}
+  .monthlySheet .resultLine {margin-top: 16px}
+  .monthlySheet .roomFigures {padding-block: 16px}
+  .resultLine dl > div {gap: 14px}
+  .resultLine strong {font-size: 34px}
+  .reportHeading img {width: 71px}
+}
+@media (max-width: 390px) {
+  .monthlySheet {--sheet-pad: 15px}
+  .resultLine strong {font-size:30px}
+  .roomFigures dd {font-size:16px}
+  .resultLine span, .monthlySheet dt {font-size:13px}
+  .resultLine dl > div {gap:10px}
+  .monthlySheet td {padding-inline: 1px}
+  .monthlySheet table {font-size:13px}
+}
+@media (max-width: 355px) {
+  .v80 .operationsJumps {gap:5px}
+  .v80 .operationsJumps a {font-size: 13px}
+  .fieldArrows button {width:34px;height:34px}
+  .propertyOps h3 {font-size: 19px}
+  .reportHeading img {width:56px}
+  .resultLine dd {font-size:14px}
+  .resultLine strong {font-size:27px}
+  .resultLine span, .monthlySheet dt {font-size:12px}
+  .roomFigures dd {font-size:15px}
+}

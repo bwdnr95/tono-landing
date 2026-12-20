@@ -82,6 +82,17 @@ function schema(key: Page) {
         name: serviceNames[key],
         serviceType: serviceNames[key],
         provider: owner,
+        ...(key === 'manage' && {
+          audience: {
+            '@type': 'BusinessAudience',
+            audienceType: '호텔·리조트, 생활숙박시설, 펜션·독채·풀빌라 소유주 및 운영사',
+          },
+          availableChannel: {
+            '@type': 'ServiceChannel',
+            serviceUrl: address('contact') + '?service=manage',
+            availableLanguage: 'ko',
+          },
+        }),
       }
     }
     if (key === 'service')

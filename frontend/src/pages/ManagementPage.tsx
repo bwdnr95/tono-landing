@@ -1,4 +1,6 @@
-import { paths } from '../site'
+import { foundingStory, paths } from '../site'
+import { FieldGuide, HotelStatement } from '../components/OperatingEvidence'
+
 function ManagementIntro() {
   return (
     <div className="first87">
@@ -14,17 +16,17 @@ function ManagementIntro() {
         />
         <div className="shade" />
         <div className="ownerCopy">
-          <div className="label">숙소 위탁운영</div>
           <h1 id="ownerHeading">
+            <span className="label">숙소 위탁운영</span>{' '}
             숙소의 수익과
             <br className="hand" /> 자산가치를
             <br className="desk" /> 함께
             <br className="hand" /> 관리합니다.
           </h1>
           <p>
-            객실 판매와 손님 응대, 청소와 시설 관리부터
-            <br className="desk" /> 매월 정산까지 토노오퍼레이션이 맡습니다.
-            <span className="where92">제주·부산 외 지역도 현장 여건에 따라 검토합니다.</span>
+            호텔·리조트, 생활숙박시설, 펜션·독채의
+            <br /> 객실 판매부터 현장 관리와 정산까지 맡습니다.
+            <span className="where92">제주·부산을 중심으로 운영하며, 전국 어디서든 상담하실 수 있습니다.</span>
           </p>
           <div className="actions">
             <a className="pill light" href={paths.contact + '?service=manage'}>
@@ -58,15 +60,19 @@ function ManagementIntro() {
           </svg>
         </a>
       </section>
+      <div className="operationsJumps bound" role="navigation" aria-label="숙소 유형별 위탁운영">
+        <a href="#hotel-operations">호텔·리조트 <span>경영보고서</span></a>
+        <a href="#pension-operations">독채·펜션 <span>현장 매뉴얼</span></a>
+        <a href="#handover">생활숙박시설 <span>호실별 정산</span></a>
+      </div>
       <section id="operation" className="ownerBody" aria-labelledby="opHeading">
         <div className="opInner">
           <div className="detailPic">
             <img
-              data-key="12"
-              src="/media/manage-1c871630.jpeg"
-              alt="나무 마감과 창밖 풍경이 이어지는 침실"
-              width="1024"
-              height="1024"
+              src="/media/portfolio-f21e5cfa.jpeg"
+              alt="도시가 내려다보이는 통창과 정돈된 객실"
+              width="1600"
+              height="1064"
               decoding="async"
               loading="lazy"
             />
@@ -123,6 +129,88 @@ function ManagementIntro() {
         </div>
       </section>
     </div>
+  )
+}
+
+const propertyTypes = [
+  {
+    id: 'hotel-operations',
+    title: '호텔·리조트 위탁운영',
+    label: '수익 관리와 현장 운영',
+    lead: '토노오퍼레이션은 자체 개발한 숙소 운영 프로그램 TONO로 반복 업무를 자동화합니다. 불필요한 인건비를 최소화하고 호텔과 리조트의 영업이익을 높이는 데 집중합니다.',
+    pricing: '체크인 안내문은 예약별로 자동 발송합니다. 입실이 몰리는 시간대에 맞춰 프런트 인력을 배치하고, 당일 정비할 객실 수에 따라 청소팀의 근무 일정을 조정합니다.',
+    operations: '시장 수요와 채널별 수수료를 반영해 객실 요금과 판매 물량을 조정합니다. 매달 부문별 손익을 분석해 다음 달 판매 전략과 인력 운영 계획을 제안합니다.',
+    note: '운영사 교체 시에는 예약 플랫폼의 판매·정산 권한 변경과 협력사 계약 양도·양수까지 조율합니다.',
+    Evidence: HotelStatement,
+  },
+  {
+    id: 'pension-operations',
+    title: '독채·펜션 위탁운영',
+    label: '독채 한 채부터 다객실 펜션까지',
+    lead: '사장님이 마음 놓고 일상으로 돌아가실 수 있도록, 예약부터 손님 응대, 객실 청소와 시설 관리까지 토노가 책임집니다.',
+    pricing: '숙소의 매력이 예약으로 이어지도록 채널별 사진과 소개를 다듬습니다. 독채와 풀빌라는 인원별 결제 총액을 주변 숙소와 비교하고, 펜션은 객실별 예약 속도에 따라 요금을 조정합니다.',
+    operations: '오랫동안 가꿔 오신 숙소의 개성과 환대의 방식은 그대로 이어갑니다. 현장팀은 사장님이 남겨 주신 사진과 매뉴얼에 맞춰 객실을 준비합니다.',
+    note: '예약실과 현장팀은 자체 프로그램 TONO에서 손님별 요청과 준비 상태를 함께 확인합니다.',
+    Evidence: FieldGuide,
+  },
+]
+
+function PropertyOperations() {
+  return propertyTypes.map(({ id, label, title, lead, pricing, operations, note, Evidence }) => (
+    <section key={id} className="decision80 bound propertyOps" id={id} aria-labelledby={id + '-heading'}>
+      <div className="operationsCopy">
+        <p className="eyebrow80">{label}</p>
+        <h2 id={id + '-heading'}>{title}</h2>
+        <p className="operationsLead">{lead}</p>
+        <p>{pricing}</p>
+        <p>{operations}</p>
+        <p>{note}</p>
+      </div>
+      <Evidence />
+      <a className="black80" href={paths.contact + '?service=manage&topic=' + title}>
+        {title} 상담하기{' '}
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 12h17M13 5l7 7-7 7" />
+        </svg>
+      </a>
+    </section>
+  ))
+}
+
+function OperatingHandover() {
+  return (
+    <section className="decision80 bound handover" id="handover" aria-labelledby="handoverHeading">
+      <div>
+        <p className="eyebrow80">숙소 유형별 위탁운영</p>
+        <h2 id="handoverHeading">
+          제주 호텔에서 시작한
+          <br />
+          토노의 운영 방식
+        </h2>
+        <p className="handoverOrigin">{foundingStory}</p>
+        <a className="more80" href={paths.about}>
+          토노오퍼레이션 소개{' '}
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 12h17M13 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+      <div>
+        <div className="handoverRow">
+          <h3>생활숙박시설 위탁운영</h3>
+          <p>
+            여러 소유주가 맡긴 객실을 통합 판매하고 프런트와 객실 정비를 함께 운영합니다.
+            매출과 개별 수선비는 호실별로 집계하고, 공동 운영비는 약정한 기준에 따라 나눠 정산합니다.
+          </p>
+        </div>
+        <a className="more80" href={paths.contact + '?service=manage&topic=현장 관리와 위탁 범위'}>
+          생활숙박시설 운영 상담하기{' '}
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 12h17M13 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+    </section>
   )
 }
 
@@ -409,7 +497,7 @@ function Responsibilities() {
           />
           <small>운영 공간 사진 · 시설 대응은 상담 예시입니다.</small>
           <a className="more80 port87" href={paths.portfolio + '#portfolio'}>
-            운영 공간 둘러보기 →
+            제주·부산 운영 숙소 둘러보기 →
           </a>
         </div>
         <div className="guide80">
@@ -430,9 +518,8 @@ function Responsibilities() {
           <details>
             <summary>기존 예약을 그대로 넘길 수 있나요?</summary>
             <p>
-              이미 받은 예약과 입금 상태, 손님에게 약속한 옵션, 판매 채널 관리 권한을 확인합니다. 어느
-              날짜부터 누가 변경과 환불에 응대할지도 함께 정합니다. 예약 이전 가능 여부는 채널에 따라
-              다릅니다.
+              예약 이전 가능 여부는 플랫폼마다 다릅니다. 인수일을 기준으로 선수금과 미수금을 대조하고,
+              이전이 제한된 예약은 기존 계약자와 토노가 변경·환불과 현장 응대를 어떻게 나눠 맡을지 정합니다.
             </p>
             <a className="more80" href={paths.contact + '?service=manage&topic=기존 예약 인계와 위탁 견적'}>
               인계와 견적 상담하기{' '}
@@ -469,6 +556,36 @@ function Questions() {
       </div>
       <div className="guide80">
         <details>
+          <summary>제주 호텔 위탁운영을 검토 중인데, 기존 직원과 계속 일할 수 있나요?</summary>
+          <p>
+            기존 팀과 함께 운영하는 방안을 협의할 수 있습니다. 직원별 근무 조건과 담당 업무를 검토해
+            기존 조직과 토노가 맡을 역할을 정합니다.
+          </p>
+          <a className="read" href={paths.contact + '?service=manage&topic=호텔·리조트 위탁운영'}>
+            호텔·리조트 위탁운영 상담하기 →
+          </a>
+        </details>
+        <details>
+          <summary>제주 펜션 위탁운영을 맡기면 제가 매번 내려가야 하나요?</summary>
+          <p>
+            전체 위탁이라면 입실 때마다 오실 필요가 없습니다. 토노오퍼레이션이 예약과 손님 응대,
+            퇴실 청소와 세탁, 비품 보충, 시설 점검을 맡습니다. 일상 수선은 미리 정한 범위에서 처리하고
+            큰 수리나 설비 교체는 견적을 공유한 뒤 소유주와 결정합니다.
+          </p>
+          <a className="read" href="#pension-operations">제주 독채의 입실 전 점검 과정 보기 →</a>
+          <a className="read" href={paths.contact + '?service=manage&topic=독채·펜션 위탁운영'}>
+            독채·펜션 위탁운영 상담하기 →
+          </a>
+        </details>
+        <details>
+          <summary>호텔 위탁운영을 맡기면 인건비와 영업이익을 어떻게 확인하나요?</summary>
+          <p>
+            월간 경영보고서에서 인건비 총액과 매출에서 차지하는 비율, 영업이익을 확인하실 수 있습니다. 객실 점유율과 평균 객실 단가를 함께 보면서 매출과 비용이 손익에 미친 영향을 짚어 드립니다.
+            식음·부대시설 등 보고 대상은 실제 위탁 범위에 맞춰 정합니다.
+          </p>
+          <a className="read" href="#hotel-operations">호텔 월간 경영보고서 예시 보기 →</a>
+        </details>
+        <details>
           <summary>위탁운영을 맡기면 매출과 지출은 언제 확인할 수 있나요?</summary>
           <p>
             조회 권한이 있는 소유주는 토노에서 이번 달 정산에 반영된 수입과 항목별 공제, 지급예정액을 수시로
@@ -483,14 +600,14 @@ function Questions() {
           </a>
         </details>
         <details>
-          <summary>숙소 위탁운영이 직접 운영보다 수익성이 좋을까요?</summary>
+          <summary>숙소 위탁운영 수수료는 어떻게 정하나요?</summary>
           <p>
-            숙소마다 다릅니다. 같은 기간에 판매할 수 있는 객실 수와 예약 상황을 맞춰 보고 채널 수수료,
-            청소·세탁비, 수선비와 위탁 비용까지 반영해 소유주에게 남는 금액을 비교합니다. 직접 하던 일과
-            위탁 후에도 남는 일도 구분합니다.
+            숙소의 위치와 객실 수, 기존 인력과 토노가 맡을 업무에 따라 개별 견적을 드립니다.
+            위탁 비용에 포함되는 업무와 청소·세탁비, 수선비 중 별도 정산할 항목을 구분해
+            직접 운영할 때와 비교할 수 있도록 안내합니다.
           </p>
-          <a className="read" href="#service">
-            판매 방식별 비교{' '}
+          <a className="read" href={paths.contact + '?service=manage&topic=비용과 정산 기준'}>
+            위탁 비용과 정산 기준 상담하기{' '}
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M3 12h17M13 5l7 7-7 7" />
             </svg>
@@ -518,8 +635,8 @@ function Questions() {
         <details>
           <summary>제주·부산 외 지역도 위탁운영을 맡길 수 있나요?</summary>
           <p>
-            전국 어디서든 상담하실 수 있습니다. 숙소 위치와 객실 수, 현재 현장 관리 인력을 알려주세요.
-            예약과 손님 응대, 청소, 시설 점검 중 토노가 맡을 수 있는 일을 함께 검토합니다.
+            전국 어디서든 상담하실 수 있습니다. 제주·부산 외 지역은 숙소 위치와 객실 수, 기존 인력을
+            확인하고 청소와 시설 점검, 긴급 상황 대응이 가능한지 검토한 뒤 위탁 범위를 안내합니다.
           </p>
           <a
             className="read"
@@ -534,12 +651,20 @@ function Questions() {
           </a>
         </details>
         <details>
-          <summary>객실은 어떻게 판매하나요?</summary>
+          <summary>생활형숙박시설 위탁운영 상담에는 어떤 정보가 필요한가요?</summary>
           <p>
-            예약 플랫폼별 판매 조건과 날짜별 요금을 관리합니다. 토노의 직판 채널 입점과 인플루언서 협업은
-            숙소에 맞춰 협의합니다.
-            <a className="more80" href={paths.book + '#marketing'}>
-              판매 전략 보기{' '}
+            건물 위치와 전체 객실 수, 위탁을 검토하는 호실 수를 알려주세요. 현재 예약을 받는 방식과
+            관리사무소가 맡고 있는 업무를 함께 확인하면 운영 범위와 정산 기준을 구체적으로 정할 수 있습니다.
+          </p>
+        </details>
+        <details>
+          <summary>숙소 위탁관리와 예약대행은 어떻게 다른가요?</summary>
+          <p>
+            전체 위탁운영은 토노가 객실 판매와 손님 응대부터 청소, 시설 관리, 정산까지 맡습니다.
+            현장팀이 입실 준비와 시설 관리를 계속 맡고 요금 관리와 예약 업무만 맡기고 싶다면
+            예약대행을 선택하실 수 있습니다.
+            <a className="more80" href={paths.book}>
+              예약대행 범위 보기{' '}
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M3 12h17M13 5l7 7-7 7" />
               </svg>
@@ -561,8 +686,8 @@ function Enquiry() {
       </h2>
       <div>
         <p>
-          지역과 객실 구성, 직접 하고 계신 업무를 알려주시면 위탁할 범위와 비용, 월 정산 기준을 함께
-          살펴봅니다.
+          전국 어디서든 숙소가 있는 지역과 숙소 유형, 객실 수를 알려주세요. 현재 운영 방식에 맞춰
+          위탁 범위와 비용, 월 정산 기준을 함께 살펴봅니다.
         </p>
         <a className="black80" href={paths.contact + '?service=manage'}>
           내 숙소 위탁 상담하기{' '}
@@ -585,6 +710,8 @@ export default function ManagementPage() {
     <>
       <main>
         <ManagementIntro />
+        <PropertyOperations />
+        <OperatingHandover />
         <OwnerStatement />
         <MonthlyResults />
         <Responsibilities />
