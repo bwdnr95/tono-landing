@@ -81,6 +81,7 @@ body.v80 {
 }
 .v80 .first87 .ownerCopy .where92 {
   display: block;
+  text-wrap: balance;
   font-size: clamp(15px, 1.16vw, 19px);
   color: white;
   font-weight: 475;
@@ -350,3 +351,31 @@ body.v80 {
 .about .origin-story p:last-child { margin-bottom: 0; }
 .about .origin-promise { border-top: 1px solid #dedede; }
 .page-about .endcap80 p a { text-decoration: underline; text-underline-offset: .18em; }
+
+.v80 .propertyOps,
+.v80 .handover {
+  border-top: 1px solid var(--line);
+}
+.v80 .handoverRow h3 {
+  font-size: clamp(20px, 1.7vw, 30px);
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: -0.04em;
+}
+.v80 .handoverOrigin,
+.v80 .handoverRow p {
+  text-wrap: pretty;
+  margin-top: 10px;
+  font-size: clamp(16px, 1.32vw, 22px);
+  line-height: 1.65;
+  letter-spacing: -0.025em;
+  font-weight: 450;
+  color: #50545a;
+}
+.v80 .handoverOrigin {
+  max-width: 22em;
+  margin-top: 20px;
+}
+.v80 .handover .more80 {
+  margin-top: 20px;
+}
