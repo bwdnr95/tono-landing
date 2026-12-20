@@ -25,7 +25,7 @@ function ManagementIntro() {
           </h1>
           <p>
             호텔·리조트, 생활숙박시설, 펜션·독채의
-            <br /> 객실 판매부터 현장 관리와 정산까지 맡습니다.
+            <br /> 예약부터 청소, 현장 대응과 정산까지 맡습니다.
             <span className="where92">제주·부산을 중심으로 운영하며, 전국 어디서든 상담하실 수 있습니다.</span>
           </p>
           <div className="actions">
@@ -101,7 +101,7 @@ function ManagementIntro() {
                 </dd>
               </div>
               <div>
-                <dt>현장 관리</dt>
+                <dt>청소와 현장 대응</dt>
                 <dd>
                   체크인 안내와 현장 응대, 객실 청소와 침구 관리, 집기 점검과 비품 보충, 시설 정비까지 맡습니다.
                 </dd>
@@ -203,8 +203,8 @@ function OperatingHandover() {
             매출과 개별 수선비는 호실별로 집계하고, 공동 운영비는 약정한 기준에 따라 나눠 정산합니다.
           </p>
         </div>
-        <a className="more80" href={paths.contact + '?service=manage&topic=현장 관리와 위탁 범위'}>
-          생활숙박시설 운영 상담하기{' '}
+        <a className="more80" href={paths.contact + '?service=manage&topic=위탁운영 가능 지역과 범위'}>
+          생활숙박시설 위탁운영 상담하기{' '}
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M3 12h17M13 5l7 7-7 7" />
           </svg>
@@ -404,7 +404,7 @@ function OwnerStatement() {
               </svg>
             </a>
             <p className="mutenote">
-              제주·부산 운영 경험을 바탕으로 전국에서 상담합니다. 현장 관리 범위는 숙소별로 협의합니다.
+              제주·부산 운영 경험을 바탕으로 전국에서 상담합니다. 위탁운영 범위는 숙소별로 협의합니다.
             </p>
           </div>
         </div>
@@ -640,11 +640,11 @@ function Questions() {
           </p>
           <a
             className="read"
-            href={paths.contact + '?service=manage&topic=현장 관리와 위탁 범위'}
+            href={paths.contact + '?service=manage&topic=위탁운영 가능 지역과 범위'}
             data-ask="manage"
-            data-topic="현장 관리와 위탁 범위"
+            data-topic="위탁운영 가능 지역과 범위"
           >
-            내 숙소 위탁 범위 상담하기{' '}
+            내 숙소 위탁운영 상담하기{' '}
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M3 12h17M13 5l7 7-7 7" />
             </svg>
@@ -658,9 +658,9 @@ function Questions() {
           </p>
         </details>
         <details>
-          <summary>숙소 위탁관리와 예약대행은 어떻게 다른가요?</summary>
+          <summary>숙소 위탁운영과 예약대행은 어떻게 다른가요?</summary>
           <p>
-            전체 위탁운영은 토노가 객실 판매와 손님 응대부터 청소, 시설 관리, 정산까지 맡습니다.
+            전체 위탁운영은 토노가 객실 판매, 예약과 손님 응대, 청소, 시설 관리, 긴급 현장 대응과 정산까지 맡습니다.
             현장팀이 입실 준비와 시설 관리를 계속 맡고 요금 관리와 예약 업무만 맡기고 싶다면
             예약대행을 선택하실 수 있습니다.
             <a className="more80" href={paths.book}>

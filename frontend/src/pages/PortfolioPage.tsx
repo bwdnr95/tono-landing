@@ -136,11 +136,11 @@ function Properties() {
             </button>
             <a
               className="read"
-              href={paths.contact + '?service=manage&topic=현장 관리와 위탁 범위'}
+              href={paths.contact + '?service=manage&topic=위탁운영 가능 지역과 범위'}
               data-ask="manage"
-              data-topic="현장 관리와 위탁 범위"
+              data-topic="위탁운영 가능 지역과 범위"
             >
-              내 숙소 운영 상담{' '}
+              내 숙소 위탁운영 상담{' '}
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M3 12h17M13 5l7 7-7 7" />
               </svg>
