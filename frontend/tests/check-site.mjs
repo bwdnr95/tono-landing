@@ -41,6 +41,7 @@ let count = 0
 for (const [p, html] of data) {
   const test = (value, label) => assert(value, p + ' ' + label)
   const url = host + p
+  test(!/현장\s*관리/.test(html), 'use 위탁운영 for the service and describe on-site tasks explicitly')
   const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0]
   test(footer?.includes('대표자 : 문병욱') && footer.includes('625-49-00981'), 'business details')
   test(footer?.includes('© 2027 TÓNO OPERATION. All rights reserved.'), 'copyright')
@@ -101,6 +102,7 @@ for (const [p, html] of data) {
     }
     test(body.includes('제주·부산') && body.includes('전국 어디서든 상담'), 'regional scope')
     test(body.includes('토노를 세우기 전, 창업 멤버들은 제주 호텔에서'), 'founders before company')
+    test(body.includes('긴급 현장 대응과 정산'), 'on-site service included in full management')
     const hotel = body.split('id="hotel-operations"')[1]?.split('</section>')[0]
     const pension = body.split('id="pension-operations"')[1]?.split('</section>')[0]
     for (const [section, subject, terms] of [
@@ -134,7 +136,7 @@ for (const [p, html] of data) {
       )
       test(topics.some(([name]) => name === topic), 'registered topic ' + topic)
     }
-    test(body.includes('href="/contact?service=manage&amp;topic=현장 관리와 위탁 범위"'), 'handover enquiry')
+    test(body.includes('href="/contact?service=manage&amp;topic=위탁운영 가능 지역과 범위"'), 'handover enquiry')
   }
   for (const a of html.matchAll(/ (?:href|src)="([^"]+)"/g)) {
     const target = new URL(a[1].replaceAll('&amp;', '&'), url)

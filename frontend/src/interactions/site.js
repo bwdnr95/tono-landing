@@ -27,7 +27,7 @@ const mod = (kind, title, content) => {
 }
 const item = (t, d) => '<div class="listitem"><b>' + t + '</b><p>' + d + '</p></div>'
 const moreLinks =
-  '<a href="#contact" data-ask="manage" data-topic="현장 관리와 위탁 범위" class="ink">내 숙소 위탁운영 상담 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>'
+  '<a href="#contact" data-ask="manage" data-topic="위탁운영 가능 지역과 범위" class="ink">내 숙소 위탁운영 상담 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>'
 function popup(id) {
   if (id === 'menu')
     mod(

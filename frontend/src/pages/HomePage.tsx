@@ -24,7 +24,7 @@ function Introduction() {
                 <path d="m7 3 7 7-7 7" />
               </svg>
             </b>
-            <span>판매부터 현장 관리까지</span>
+            <span>예약부터 청소·정산까지</span>
           </a>
           <a href={paths.tech}>
             <b>
@@ -140,7 +140,7 @@ const services = [
     label: '위탁운영',
     href: paths.manage,
     ...management,
-    description: '객실 판매부터 현장 관리와 정산까지',
+    description: '객실 판매, 손님 응대, 청소·시설 관리와 정산',
   },
   {
     label: '예약대행',
@@ -231,10 +231,11 @@ function Services() {
           <a className="more80" href={paths.manage}>위탁운영 범위와 정산 보기</a>
         </details>
         <details>
-          <summary>우리 숙소에는 어떤 서비스가 맞을까요?</summary>
+          <summary>숙소 위탁운영과 예약대행, TONO 이용은 어떻게 다른가요?</summary>
           <p>
-            현장 관리까지 맡기려면 위탁운영, 현장팀이 있고 판매와 문의를 맡기려면 예약대행이 맞습니다. 직접
-            운영할 팀은 TONO를, 공간을 고치거나 다시 문을 여는 숙소는 리브랜딩을 살펴보세요.
+            전체 위탁운영은 토노가 객실 판매와 예약, 손님 응대부터 청소, 시설 관리, 현장 대응과 정산까지 맡습니다.
+            예약대행은 토노가 판매와 예약을 맡고 숙소의 기존 팀이 청소와 현장 대응을 담당합니다.
+            프로그램 TONO만 도입하면 예약과 현장 업무 모두 숙소에서 직접 운영합니다.
           </p>
           <a className="more80" href={paths.service}>
             업무 범위와 견적 기준 비교하기{' '}

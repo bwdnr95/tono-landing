@@ -43,7 +43,7 @@ export default function ServicePage() {
             <dl>
               <div>
                 <dt>토노가 하는 일</dt>
-                <dd>객실 판매, 예약 응대, 청소·시설 관리와 정산</dd>
+                <dd>객실 판매, 예약·손님 응대, 청소·시설 관리, 현장 대응과 정산</dd>
               </div>
               <div>
                 <dt>숙소에서 할 일</dt>
@@ -51,7 +51,7 @@ export default function ServicePage() {
               </div>
               <div>
                 <dt>견적 기준</dt>
-                <dd>지역, 객실 구성과 현장 관리 범위</dd>
+                <dd>지역, 객실 구성과 위탁운영 범위</dd>
               </div>
             </dl>
             <a className="more80" href={paths.contact + '?service=manage'}>

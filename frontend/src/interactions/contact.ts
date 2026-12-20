@@ -53,7 +53,9 @@ function choose(key: string, subject: string | null = null) {
   if (subject && opts.some((opt) => opt.value === subject)) topic.value = subject
   update()
 }
-choose(params.get('service') || 'unknown', params.get('topic'))
+const requestedTopic = params.get('topic')
+// Keep links shared before the regional consultation was renamed.
+choose(params.get('service') || 'unknown', requestedTopic === '현장 관리와 위탁 범위' ? '위탁운영 가능 지역과 범위' : requestedTopic)
 openPick(selected() === 'unknown')
 toggle.onclick = () => openPick(pick.hidden)
 byId('picked89').onclick = () => {
