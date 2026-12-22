@@ -26,7 +26,7 @@ function ManagementIntro() {
           <p>
             호텔·리조트, 생활숙박시설, 펜션·독채의
             <br /> 예약부터 청소, 현장 대응과 정산까지 맡습니다.
-            <span className="where92">제주·부산을 중심으로 운영하며, 전국 어디서든 상담하실 수 있습니다.</span>
+            <span className="where92">제주·부산을 중심으로 운영하며 전국에서 상담을 받습니다.<br />위탁 범위는 숙소 위치와 현장 여건에 따라 달라집니다.</span>
           </p>
           <div className="actions">
             <a className="pill light" href={paths.contact + '?service=manage'}>
@@ -147,10 +147,10 @@ const propertyTypes = [
     id: 'pension-operations',
     title: '독채·펜션 위탁운영',
     label: '독채 한 채부터 다객실 펜션까지',
-    lead: '사장님이 마음 놓고 일상으로 돌아가실 수 있도록, 예약부터 손님 응대, 객실 청소와 시설 관리까지 토노가 책임집니다.',
+    lead: '소유주께서 마음 놓고 일상으로 돌아가실 수 있도록, 예약부터 손님 응대, 객실 청소와 시설 관리까지 토노가 책임집니다.',
     pricing: '숙소의 매력이 예약으로 이어지도록 채널별 사진과 소개를 다듬습니다. 독채와 풀빌라는 인원별 결제 총액을 주변 숙소와 비교하고, 펜션은 객실별 예약 속도에 따라 요금을 조정합니다.',
-    operations: '오랫동안 가꿔 오신 숙소의 개성과 환대의 방식은 그대로 이어갑니다. 현장팀은 사장님이 남겨 주신 사진과 매뉴얼에 맞춰 객실을 준비합니다.',
-    note: '예약실과 현장팀은 자체 프로그램 TONO에서 손님별 요청과 준비 상태를 함께 확인합니다.',
+    operations: '소유주께서 꼭 챙겨 오신 일은 방마다 사진과 함께 기록합니다. 지금 청소팀과 계속 일하고 싶으시면 기존 계약과 근무 일정을 확인해 함께할 방법을 찾습니다.',
+    note: '예약실이 손님과 약속한 내용은 자체 프로그램 TONO에 남깁니다. 현장팀은 입실 전에 준비 상태를 확인하고, 마무리가 필요한 일은 다음 근무자에게 전달합니다.',
     Evidence: FieldGuide,
   },
 ]
@@ -577,6 +577,17 @@ function Questions() {
             독채·펜션 위탁운영 상담하기 →
           </a>
         </details>
+        <details id="cleaning-team">
+          <summary>펜션 위탁운영을 맡겨도 지금 청소팀과 계속 일할 수 있나요?</summary>
+          <p>
+            기존 계약과 청소팀의 근무 일정을 확인한 뒤 함께 일할 수 있는지 협의합니다.
+            전체 위탁운영을 맡기시면 예약이 바뀔 때 토노가 청소 일정을 조율하고 입실 준비까지 확인합니다.
+            청소팀이 오기 어려운 날의 대체 인력과 추가 비용 승인 기준도 상담할 때 함께 검토합니다.
+          </p>
+          <a className="read" href={paths.contact + '?service=manage&topic=기존 청소팀과 위탁운영'}>
+            기존 청소팀과 함께하는 위탁운영 상담하기 →
+          </a>
+        </details>
         <details>
           <summary>호텔 위탁운영을 맡기면 인건비와 영업이익을 어떻게 확인하나요?</summary>
           <p>
@@ -756,9 +767,7 @@ export default function ManagementPage() {
                 </svg>
               </button>
             </div>
-            <div className="viewfield">
-              <img alt="" id="bigshot" />
-            </div>
+            <div className="viewfield" />
             <div className="zoomfoot">
               <span>토노 프로그램 · 시연 데이터</span>
               <button type="button" id="zoom">

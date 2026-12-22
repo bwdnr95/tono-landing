@@ -1,7 +1,12 @@
 // Keep only a channel name for this tab. No referrer URL or campaign text is stored.
 const hosts: Record<string, string[]> = {
   google: ['google.com', 'google.co.kr'],
+  bing: ['bing.com'],
+  // Match product domains before the general Naver referrer.
+  naver_blog: ['blog.naver.com'],
+  naver_place: ['place.naver.com', 'map.naver.com'],
   naver: ['naver.com', 'naver.me'],
+  kakao: ['pf.kakao.com'],
   chatgpt: ['chatgpt.com', 'chat.openai.com'],
   instagram: ['instagram.com'],
   daangn: ['daangn.com', 'daangn.kr'],

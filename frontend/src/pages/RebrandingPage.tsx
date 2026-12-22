@@ -44,7 +44,7 @@ function Introduction() {
         <div>
           <span>
             <b>제주 구옥 프로젝트</b>
-            <small>설비 공사 중　·　완공 전 렌더링</small>
+            <small>철거·설비 공사 중　·　완공 전 렌더링</small>
           </span>
           <i>
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -312,11 +312,12 @@ function Building() {
           </button>
         </div>
         <div id="cad91">
-          <svg className="cad91" viewBox="1040 -285 3580 4370" aria-labelledby="cadLabel91" role="img">
-            <title id="cadLabel91">
-              옛 상가 주방의 설계안. 왼쪽 통로 900밀리미터, 오른쪽 아일랜드 가로 1,650밀리미터. 실제 시공 전
-              설계 치수입니다.
-            </title>
+          <svg
+            className="cad91"
+            viewBox="1040 -285 3580 4370"
+            aria-label="옛 상가 주방의 설계안. 왼쪽 통로 900밀리미터, 오른쪽 아일랜드 가로 1,650밀리미터. 실제 시공 전 설계 치수입니다."
+            role="img"
+          >
             <defs>
               <clipPath id="crop91">
                 <rect x="1080" y="-200" width="3440" height="3420" />
@@ -718,7 +719,6 @@ export default function RebrandingPage() {
             </svg>
           </button>
         </div>
-        <img alt="" />
         <div className="zoombar91">
           <button type="button" aria-label="이전 자료">
             <svg viewBox="0 0 24 24" aria-hidden="true">

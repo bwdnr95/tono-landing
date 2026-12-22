@@ -2,7 +2,7 @@
   const scope = document.querySelector('.re91'),
     photos = Array.from(scope.querySelectorAll('[data-photo]')),
     box = document.getElementById('enlarge91'),
-    img = box.querySelector('img'),
+    img = new Image(),
     nav = box.querySelectorAll('button')
   let ix = 0,
     lastFocus
@@ -10,8 +10,9 @@
     ix = (step + photos.length) % photos.length
     const at = photos[ix],
       pic = at.querySelector('img')
-    img.src = pic.src
     img.alt = pic.alt
+    img.src = pic.src
+    if (!img.isConnected) box.querySelector('.zoombar91').before(img)
     box.querySelector('#label91').textContent = at.dataset.photo
     box.querySelector('[aria-live]').textContent = ix + 1 + ' / ' + photos.length
   }

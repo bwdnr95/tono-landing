@@ -20,7 +20,7 @@ import { paths } from '../site'
     })
     d.addEventListener('close', () => {
       if (d === panel) inside.replaceChildren()
-      else q('#bigshot').removeAttribute('src')
+      else field.replaceChildren()
     })
   }
   const zoom = q('#zoom'),
@@ -33,9 +33,11 @@ import { paths } from '../site'
   }
   zoom.onclick = () => changeZoom(!field.classList.contains('large'))
   function full(k, t) {
-    let i = q('img[data-key="' + k + '"]')
-    q('#bigshot').src = i.src
-    q('#bigshot').alt = i.alt || t
+    const source = q('img[data-key="' + k + '"]')
+    const image = new Image()
+    image.alt = source.alt || t
+    image.src = source.src
+    field.replaceChildren(image)
     q('#viewtitle').textContent = t
     changeZoom(false)
     viewer.showModal()

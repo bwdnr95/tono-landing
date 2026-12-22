@@ -136,15 +136,6 @@ function SoftwareIntro() {
           </div>
           <div className="showcase" id="showcase" aria-live="polite">
             <div className="proof" data-image="lock">
-              <img
-                data-key="2-2"
-                src="/media/home-1b8033e9.jpeg"
-                className="doorBg"
-                alt=""
-                width="968"
-                height="507"
-                decoding="async"
-              />
               <button
                 className="productCut"
                 data-zoom85="lock"
@@ -1549,9 +1540,7 @@ export default function SoftwarePage() {
                 </svg>
               </button>
             </div>
-            <div className="viewfield">
-              <img alt="" id="bigshot" />
-            </div>
+            <div className="viewfield" />
             <div className="zoomfoot">
               <span>토노 프로그램 · 시연 데이터</span>
               <button type="button" id="zoom">

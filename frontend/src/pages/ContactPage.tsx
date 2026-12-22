@@ -36,6 +36,9 @@ export default function ContactPage() {
                 토노오퍼레이션은 위탁운영, 운영 프로그램, 예약대행과 숙소 리브랜딩을 상담합니다. 준비 중인
                 숙소도 괜찮습니다.
               </p>
+              <a href="tel:0647639500" id="ownerCall89" hidden>
+                24시간 전화 상담 <span>064-763-9500</span>
+              </a>
             </div>
           </div>
           <div className="write89">
@@ -65,7 +68,7 @@ export default function ContactPage() {
                 </svg>
               </button>
               <div className="sample89">
-                <p id="contactHint">입력 내용을 확인한 뒤 상담을 신청할 수 있습니다.</p>
+                <p id="contactHint">온라인 문의는 남겨주신 전화번호나 이메일로 답변드립니다.</p>
               </div>
             </form>
             <noscript>전화 064-763-9500 또는 contact@tono-operation.com으로 문의해 주세요.</noscript>

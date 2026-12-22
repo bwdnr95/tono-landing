@@ -309,7 +309,10 @@ async def function_health():
     return {"status": "ok"}
 
 
-_CHANNELS = {"google", "naver", "chatgpt", "instagram", "daangn", "other"}
+_CHANNELS = {
+    "google", "bing", "naver", "naver_blog", "naver_place",
+    "kakao", "chatgpt", "instagram", "daangn", "other",
+}
 _SERVICES = {"위탁운영": "manage", "운영 프로그램": "tech", "예약대행": "book", "숙소 리브랜딩": "renew"}
 
 

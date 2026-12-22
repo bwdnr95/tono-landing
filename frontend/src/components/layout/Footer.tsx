@@ -1,4 +1,4 @@
-import { pages, paths, type Page } from '../../site'
+import { officialProfiles, pages, paths, type Page } from '../../site'
 import { businesses } from './Navigation'
 
 const links = [...businesses, 'service', 'portfolio', 'about', 'contact'] as const
@@ -41,18 +41,17 @@ export default function Footer({ page }: { page: Page }) {
           </div>
           <div>
             <div className="business-row">
-              <a href="tel:0647639500">064-763-9500</a>
+              <a href="tel:0647639500">위탁운영 전화 상담 064-763-9500 · 24시간</a>
               <a href="mailto:contact@tono-operation.com">contact@tono-operation.com</a>
             </div>
             <div className="business-row">
               <a href="https://pf.kakao.com/_XWJxkn/chat" target="_blank" rel="noopener noreferrer">
                 카카오톡 상담 ↗
               </a>
-              <a
-                href="https://www.instagram.com/tono_operation/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <a href={officialProfiles.blog} target="_blank" rel="noopener noreferrer">
+                네이버 블로그 ↗
+              </a>
+              <a href={officialProfiles.instagram} target="_blank" rel="noopener noreferrer">
                 인스타그램 ↗
               </a>
             </div>

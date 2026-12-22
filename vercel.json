@@ -8,6 +8,10 @@
     "api/**/*.py": { "includeFiles": "backend/app/models/contact.py" }
   },
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/media/tech-23c4b379.jpeg", "destination": "/media/tech-fe9cc104.jpeg", "permanent": true },
+    { "source": "/media/tech-47554e3d.jpeg", "destination": "/media/tech-21cd8d4a.jpeg", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/api/contact", "destination": "/api" },
     { "source": "/api/health", "destination": "/api" }

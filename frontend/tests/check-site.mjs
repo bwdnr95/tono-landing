@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import './check-channel.mjs'
 import { readFileSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
 
@@ -34,6 +35,10 @@ for (const asset of [
 ])
   assert(existsSync(join('dist', asset)), asset)
 assert(!existsSync('dist/review.html'))
+const { redirects } = JSON.parse(read('vercel.json', '..'))
+for (const { source, destination } of redirects.filter(({ source }) => source.startsWith('/media/'))) {
+  assert(source !== destination && existsSync(join('dist', destination)), 'media redirect ' + source)
+}
 const data = new Map(pages.map((p) => [p, read(htmlPath(p))]))
 const titles = new Set(),
   descriptions = new Set()
@@ -54,6 +59,14 @@ for (const [p, html] of data) {
   )
   test(!/<!--SITE_|;base64,|TONO-.*?-93\.html/.test(html), 'draft residue')
   test((html.match(/<h1[ >]/g) || []).length === 1, 'h1 count')
+  // Search Advisor counts inline SVG titles in addition to the page title.
+  test((html.match(/<title\b/gi) || []).length === 1, 'only one title in the entire document')
+  for (const img of html.match(/<img\b[^>]*>/g) || []) {
+    test(/\bsrc="[^"]+"/.test(img), 'render images only when a source is available')
+    test(/\balt="[^"]+"/.test(img) || /\balt=""[^>]*aria-hidden="true"/.test(img), 'image alt: ' + img)
+  }
+  if (p === '/service/rebranding')
+    test(/<svg\b[^>]*aria-label="옛 상가 주방의 설계안[^"]*"/.test(html), 'accessible kitchen plan')
   const title = html.match(/<title>(.*?)<\/title>/)?.[1],
     desc = html.match(/<meta name="description" content="(.+?)"/)?.[1]
   test(title && desc, 'title/description')
@@ -70,6 +83,18 @@ for (const [p, html] of data) {
   const json = html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)?.[1]
   test(json, 'JSON-LD')
   const graph = JSON.parse(json)['@graph']
+  const company = graph.find((x) => x['@id'] === host + '/#organization')
+  test(footer?.includes('href="tel:0647639500">위탁운영 전화 상담 064-763-9500 · 24시간'), 'visible consultation hours')
+  const support = company.contactPoint
+  test(support.telephone === company.telephone && support.contactType === '숙소 위탁운영 상담', 'owner telephone')
+  test(support.areaServed?.name === '대한민국', 'nationwide consultation')
+  const hours = support.hoursAvailable
+  test(new Set(hours.dayOfWeek).size === 7 && hours.opens === '00:00' && hours.closes === '23:59', 'consultation hours')
+  const blog = 'https://blog.naver.com/tono-operation'
+  test(footer?.includes('href="' + blog + '"'), 'official blog link')
+  for (const profile of [blog, 'https://www.instagram.com/tono_operation/', 'https://map.naver.com/p/entry/place/2040180120']) {
+    test(company?.sameAs?.includes(profile), 'organization profile ' + profile)
+  }
   test(
     graph.some((x) => x['@type'] === 'Organization' && x.name === '토노오퍼레이션') &&
       graph.some((x) => x['@id'] === url + '#page' && x.url === url),
@@ -80,7 +105,18 @@ for (const [p, html] of data) {
       graph.some((x) => x['@type'] === 'BreadcrumbList' && x.itemListElement.at(-1).item === url),
       'breadcrumbs',
     )
+  test(company.sameAs.some((s) => s.startsWith('https://www.google.com/maps/place/') && s.endsWith('0x20cfaa37abdf3b38')), 'Google Maps profile')
+  if (p === '/contact') {
+    test(html.includes('id="ownerCall89"') && html.includes('24시간 전화 상담'), 'management phone consultation')
+    test(html.includes('온라인 문의는 남겨주신 전화번호나 이메일로 답변드립니다.'), 'web reply expectations')
+  }
+  if (p === '/about') {
+    test(html.includes('href="/service/management#pension-operations"'), 'promise to field record')
+    test(html.includes('좋은 환대를 우연에 맡기지 않습니다.'), 'hospitality commitment')
+  }
   if (p === '/service/management') {
+    test(html.includes('https://blog.naver.com/tono-operation/224525871722'), 'field guide case study')
+    test(!html.includes('사장님'), 'owner terminology')
     const service = graph.find((x) => x['@id'] === url + '#page').mainEntity
     const body = html.split('<main>')[1].split('</main>')[0]
     const heading = body.match(/<h1[^>]*>(.*?)<[/]h1>/)?.[1]
@@ -101,13 +137,14 @@ for (const [p, html] of data) {
       test(body.includes(type) && service.audience.audienceType.includes(type), type)
     }
     test(body.includes('제주·부산') && body.includes('전국 어디서든 상담'), 'regional scope')
+    test(service.areaServed.includes('제주·부산') && service.areaServed.includes('현장 여건') && body.includes('현장 여건'), 'onsite scope differs from consultation')
     test(body.includes('토노를 세우기 전, 창업 멤버들은 제주 호텔에서'), 'founders before company')
     test(body.includes('긴급 현장 대응과 정산'), 'on-site service included in full management')
     const hotel = body.split('id="hotel-operations"')[1]?.split('</section>')[0]
     const pension = body.split('id="pension-operations"')[1]?.split('</section>')[0]
     for (const [section, subject, terms] of [
       [hotel, '호텔·리조트 위탁운영', ['채널별', '프런트', '손익', '계약 양도·양수', '판매·정산 권한', '자체 개발한', 'TONO', '자동화', '인건비', '영업이익']],
-      [pension, '독채·펜션 위탁운영', ['총액', '객실별', '입실 전', '시설 관리', 'TONO']],
+      [pension, '독채·펜션 위탁운영', ['총액', '객실별', '입실 전', '시설 관리', 'TONO', '청소팀', '기존 계약과 근무 일정']],
     ]) {
       test(section?.includes('href="/contact?service=manage&amp;topic=' + subject + '"'), subject)
       for (const term of terms) test(section.includes(term), subject + ' ' + term)
@@ -127,8 +164,9 @@ for (const [p, html] of data) {
     for (const [query, topic] of [
       ['제주 호텔 위탁운영', '호텔·리조트 위탁운영'],
       ['제주 펜션 위탁운영', '독채·펜션 위탁운영'],
+      ['펜션 위탁운영을 맡겨도 지금 청소팀', '기존 청소팀과 위탁운영'],
     ]) {
-      const answer = body.split('<details>').map((part) => part.split('</details>')[0])
+      const answer = body.split(/<details\b[^>]*>/).map((part) => part.split('</details>')[0])
         .find((part) => part.includes('<summary>' + query))
       test(
         answer?.includes('<p>') && answer.includes('href="/contact?service=manage&amp;topic=' + topic + '"'),
@@ -156,6 +194,7 @@ function checkScale(path, html) {
   assert.equal(sections.length, path === '/' ? 1 : 0, path + ' shows contract results only on home')
   if (path !== '/') return
   const [scale] = sections
+  assert.equal(scale.split('위탁운영·예약대행·프로그램 이용 합계').length, 2)
   assert(!scale.includes('data-nosnippet'))
   const rooms = [...scale.matchAll(/<strong>(\d+)<\/strong>실/g)].map((m) => Number(m[1]))
   assert(scale.includes('<h2 id="scale-title">현재 운영 객실</h2>'))
