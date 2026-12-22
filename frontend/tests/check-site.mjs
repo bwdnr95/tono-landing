@@ -114,7 +114,19 @@ for (const [p, html] of data) {
     test(html.includes('href="/service/management#pension-operations"'), 'promise to field record')
     test(html.includes('좋은 환대를 우연에 맡기지 않습니다.'), 'hospitality commitment')
   }
+  if (p === '/service/software') {
+    for (const amount of ['27만 원', '640만 원'])
+      test([...html.matchAll(/<span data-nosnippet[^>]*>([^<]*)<[/]span>/g)].some(([, text]) =>
+        text.includes('예시') && text.includes(amount)), 'label and isolate demo amounts ' + amount)
+    test(html.includes('배분 전 금액') && html.includes('실제 지급액'), 'distinguish payouts from demo profit')
+  }
   if (p === '/service/management') {
+    const owner = html.split('<template id="owner85">')[1]?.split('</template>')[0]
+    const summary = owner?.match(/<img [^>]*data-key="summary"[^>]*>/)?.[0]
+    test(summary?.includes('정산 대상 기간') && summary.includes('정산 예시') && !summary.includes('점유율'),
+      'owner settlement preview describes a period, not occupancy')
+    test(html.includes('class="sheet-scene" data-nosnippet'), 'isolate settlement examples from snippets')
+    test(html.includes('월간 경영보고서 예시'), 'identify the sample hotel report in the title')
     test(html.includes('https://blog.naver.com/tono-operation/224525871722'), 'field guide case study')
     test(!html.includes('사장님'), 'owner terminology')
     const service = graph.find((x) => x['@id'] === url + '#page').mainEntity

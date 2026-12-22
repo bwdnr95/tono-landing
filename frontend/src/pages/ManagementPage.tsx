@@ -228,8 +228,8 @@ function OwnerStatement() {
               이번 달 정산.
             </h2>
             <p className="copy">
-              객실 매출에서 무엇을 뺐는지, 대신 낸 수리비는 어떻게 돌려받는지 가상 예시에서 항목별로 확인할
-              수 있습니다.
+              소유주는 TONO에서 정산 대상 기간별로 총수입과 공제 내역, 지급예정액을 확인할 수 있습니다.
+              바다채의 12월 정산 예시로 수리비 환급까지 살펴보세요.
             </p>
 
             <div className="ownerline">
@@ -247,7 +247,7 @@ function OwnerStatement() {
             </div>
           </div>
           <div className="summary76" id="settlement" aria-label="소유주 정산 예시">
-            <div className="sheet-scene">
+            <div className="sheet-scene" data-nosnippet="">
               <div className="sheet">
                 <div className="sheethead">
                   <img
@@ -330,7 +330,7 @@ function OwnerStatement() {
                     <b>120,000원</b>
                   </div>
                   <p className="fee67">
-                    청소 한 번에 4만 원씩 열 번입니다. 토노에서 항목별로 어떤 비용을 반영했는지 확인하세요.
+                    이 예시에서는 청소비와 세탁비, 공과금을 공제했습니다. 실제 공제 항목과 금액은 계약에 따라 달라집니다.
                   </p>
                   <div className="reportlinks">
                     <button className="read" data-switch="comparison">
@@ -604,8 +604,8 @@ function Questions() {
         <details>
           <summary>위탁운영을 맡기면 매출과 지출은 언제 확인할 수 있나요?</summary>
           <p>
-            조회 권한이 있는 소유주는 토노에서 이번 달 정산에 반영된 수입과 항목별 공제, 지급예정액을 수시로
-            확인할 수 있습니다. 당월 정산은 하루 여러 차례 갱신되며 확정 전 금액은 달라질 수 있습니다.
+            토노오퍼레이션에 위탁한 숙소의 소유주는 조회 권한을 받으면 월말 전에도 TONO에서 매출과 지출을 확인할 수 있습니다.
+            당월 수입과 공제 내역은 하루 여러 차례 갱신되며, 지급예정액은 월 마감 전까지 달라질 수 있습니다.
             정산서 PDF는 계정 권한에 따라 제공됩니다.
           </p>
           <a className="read" href="#settlement">
@@ -788,17 +788,17 @@ export default function ManagementPage() {
             정산 내역을 확인하세요.
           </h2>
           <p>
-            소유주 계정으로 담당 숙소의 매출, 항목별 공제와 지급예정액을 직접 확인합니다. 당월 금액은 정산
-            마감 전까지 달라질 수 있습니다.
+            TONO에 소유주 계정으로 로그인하면 정산 대상 기간과 총수입, 공제 내역을 확인할 수 있습니다.
+            지급예정액은 월 마감 전까지 달라질 수 있습니다.
           </p>
           <div className="ownerImages">
-            <button data-zoom85="summary" data-title="소유주 정산 요약" aria-label="정산 요약 크게 보기">
+            <button data-zoom85="summary" data-title="소유주 정산 예시" aria-label="12월 정산 예시 크게 보기">
               <img
                 data-key="summary"
-                alt="총수입과 평균 점유율, 총 공제, 지급예정액을 보여주는 소유주 화면"
-                src="/media/manage-0cdd8096.png"
-                width="764"
-                height="460"
+                alt="바다채 정산 예시. 정산 대상 기간은 2026년 12월 1일부터 31일까지입니다. 총수입 470만 원, 총 공제 70만 원이며 지급예정액은 가렸습니다."
+                src="/media/manage-0cdd8096.png?v=2"
+                width="1146"
+                height="690"
                 decoding="async"
                 loading="lazy"
               />
@@ -817,7 +817,7 @@ export default function ManagementPage() {
               </svg>
             </button>
           </div>
-          <small>프로그램 시연 데이터입니다. 지급예정액은 가렸습니다.</small>
+          <small>바다채의 12월 정산 예시입니다. 지급예정액은 가렸습니다.</small>
           <h3>월간 정산 보고서</h3>
           <p>
             마감 후에는 판매한 숙박일 수와 평균 판매가, 비용이 지난달과 어떻게 달라졌는지 보고서로

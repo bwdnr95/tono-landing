@@ -18,8 +18,8 @@ export function HotelStatement() {
     <article className="monthlySheet" aria-labelledby="hotel-report">
       <div className="reportHeading">
         <div>
-          <h3 id="hotel-report">월간 경영보고서</h3>
-          <p>6월 · 호텔 80실 · 시연용 수치</p>
+          <h3 id="hotel-report">월간 경영보고서 예시</h3>
+          <p>호텔 80실 · 6월 시연용 수치</p>
         </div>
         <img src="/media/tono-logo.png" width="1542" height="487" alt="토노오퍼레이션" loading="lazy" />
       </div>
@@ -61,7 +61,7 @@ export function HotelStatement() {
         </details>
         <div className="reportNote">
           <h4>다음 달 운영 계획</h4>
-          <p>식음 부문에서 300만 원의 손실이 났습니다. 조식 이용 인원과 식재료 폐기량을 요일별로 대조해 다음 달 발주량을 조정합니다.</p>
+          <p>식음 부문은 비용이 매출보다 높았습니다. 조식 이용 인원과 식재료 폐기량을 요일별로 대조해 다음 달 발주량을 조정합니다.</p>
         </div>
       </div>
     </article>
