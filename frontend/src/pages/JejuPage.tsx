@@ -26,8 +26,8 @@ export default function JejuPage() {
                     내 숙소 리브랜딩과 위탁운영 알아보기 <span aria-hidden="true">↓</span>
                   </a>
                   <div className="meta">
-                    제주 구옥 리브랜딩　 ·　 설비 공사 중　 ·　{' '}
-                    <time dateTime="2026-12-19">2026. 12. 19</time>
+                    제주 구옥 리브랜딩　 ·　 철거·설비 공사 중　 ·　{' '}
+                    <time dateTime="2026-12-22">2026. 12. 22</time>
                   </div>
                 </div>
               </div>
@@ -169,7 +169,7 @@ export default function JejuPage() {
               <p className="note">
                 <b>시공 중 확인할 일</b>
                 <span>
-                  설비 공사가 진행 중입니다. 주방 가구를 제작하기 전, 냉장고 문을 끝까지 열어도 옆
+                  철거와 설비 공사가 진행 중입니다. 주방 가구를 제작하기 전, 냉장고 문을 끝까지 열어도 옆
                   수납장이나 사람이 지나는 길을 막지 않는지 현장에서 확인할 계획입니다.
                 </span>
               </p>

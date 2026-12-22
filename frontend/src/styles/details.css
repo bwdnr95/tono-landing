@@ -1225,14 +1225,8 @@
     border-radius: 5px;
     background: #ececed;
   }
-  .doorBg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
   .proof[data-image='lock'] {
+    background: url('/media/home-1b8033e9.jpeg') center / cover no-repeat;
     inset: 0;
     justify-content: center;
   }
@@ -1419,8 +1413,7 @@
 }
 .first87 .heroPhoto,
 .first87 .detailPic img,
-.first87 .scenery,
-.first87 .doorBg {
+.first87 .scenery {
   height: 100%;
 }
 .first87 .viewfield img {

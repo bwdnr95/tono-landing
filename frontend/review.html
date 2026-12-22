@@ -68,5 +68,11 @@ addEventListener('hashchange',()=>{
 })
 addEventListener('resize',size);size()
 const section=new URLSearchParams(location.search).get('section')
-show(section==='scale' ? '/#scale' : section==='manage' ? '/service/management' : '/')
+const entry = new Map([
+ ['scale','/#scale'],['manage','/service/management'],['pension','/service/management#pension-operations'],
+ ['story','/about#origin'],['promise','/about#promise'],['hotel','/service/management#hotel-operations'],
+ ['program','/service/software'],['renew','/service/rebranding#build'],['guide','/service/management#cleaning-team'],
+ ['about','/about'],['jeju','/portfolio/jeju-house'],['team','/contact?service=manage&topic=기존 청소팀과 위탁운영']
+])
+show(entry.get(section) || '/')
 </script></body></html>

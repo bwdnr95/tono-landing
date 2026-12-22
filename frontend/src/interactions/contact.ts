@@ -40,6 +40,7 @@ function update() {
   byId('for80').textContent = fields[key]
   byId('current89').textContent = key === 'unknown' ? '상담 문의' : topic.value
   byId('topics89').hidden = key === 'unknown'
+  byId('ownerCall89').hidden = key !== 'manage'
   question.textContent = custom ? '어떤 이야기를 나눠볼까요?' : title
   description.textContent = custom ? fields[key] + '에 관해 궁금한 점을 남겨주세요.' : help
   byId('prompt80').textContent = custom ? '궁금한 점' : prompt

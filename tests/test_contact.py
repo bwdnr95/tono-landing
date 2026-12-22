@@ -52,6 +52,14 @@ class Consultation(unittest.TestCase):
                 self.assertEqual(response.status_code, 200)
                 output.assert_called_once_with('{"event": "consultation_accepted", "channel": "chatgpt", "service": "book"}')
                 output.reset_mock()
+            for channel in ("naver", "naver_blog", "naver_place", "kakao", "bing", "daangn"):
+                response = client.post("/", json={**form, "service": "위탁운영 · 기존 청소팀과 위탁운영"},
+                                       headers={"X-Tono-Source": channel})
+                self.assertEqual(response.status_code, 200)
+                output.assert_called_once_with(
+                    '{"event": "consultation_accepted", "channel": "' + channel + '", "service": "manage"}'
+                )
+                output.reset_mock()
             client.post("/", json={**form, "service": "개인정보"}, headers={"X-Tono-Source": "qa@example.com"})
             output.assert_called_once_with('{"event": "consultation_accepted", "channel": "unknown", "service": "unknown"}')
             output.reset_mock()

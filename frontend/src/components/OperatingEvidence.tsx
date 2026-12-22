@@ -136,6 +136,9 @@ export function FieldGuide() {
       <details className="inspection">
         <summary>TONO 객실 점검표 보기</summary>
         <p>현장팀은 객실별로 점검 결과를 남깁니다. 보완이 필요한 부분은 사유를 적어 다음 근무자에게 전달합니다.</p>
+        <a className="read" href="https://blog.naver.com/tono-operation/224525871722" target="_blank" rel="noopener noreferrer">
+          제주 독채의 입실 준비 인계 사례 읽기 ↗
+        </a>
         <figure>
           <img src="/media/tech-d004026c.jpeg" alt="TONO 점검표에서 침구 정돈, 욕실 청소, 수건과 비품 보충, 냉난방을 확인한 화면" width="934" height="660" loading="lazy" />
           <figcaption>TONO 실제 화면에 시연용 데이터를 넣었습니다.</figcaption>

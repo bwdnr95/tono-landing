@@ -64,6 +64,10 @@
   font-size: clamp(23px, 2vw, 34px);
   margin: 13px 0 0;
 }
+.scale-total .scale-work {
+  margin: 10px 16px 0 0;
+  line-height: 1.5;
+}
 .scale-total strong {
   font-size: clamp(70px, 6.5vw, 108px);
 }
@@ -93,10 +97,14 @@
     display: block;
   }
   .scale-total {
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: 1fr auto;
     align-items: center;
     margin-bottom: 19px;
+  }
+  .scale-total .scale-work {
+    grid-column: 1 / -1;
+    margin: 4px 0 0;
   }
   .scale h2 {
     font-size: clamp(18px, 5.1vw, 23px);

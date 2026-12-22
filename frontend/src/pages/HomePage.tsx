@@ -165,6 +165,7 @@ function OperatingScale() {
           <p className="scale-count">
             <strong>{totalRooms}</strong>실
           </p>
+          <p className="scale-work">위탁운영·예약대행·프로그램 이용 합계</p>
         </div>
         {services.map((service) => (
           <a key={service.href} href={service.href}>
@@ -224,8 +225,8 @@ function Services() {
         <details>
           <summary>제주 펜션 위탁운영을 맡기면 현장에 직접 가야 하나요?</summary>
           <p>
-            일상적인 운영은 토노가 맡습니다. 손님 응대와 객실 청소, 비품 보충, 시설 정비까지
-            현장에서 처리하고 큰 수선과 투자는 소유주와 상의합니다. 소유주는 TONO에서
+            전체 위탁운영이라면 입실 때마다 오실 필요가 없습니다. 토노가 손님 응대와 객실 청소, 비품 보충을 맡습니다.
+            일상적인 수선은 미리 정한 범위에서 처리하고 큰 수선과 투자는 소유주와 상의합니다. 소유주는 TONO에서
             매출과 지출, 지급예정액을 확인할 수 있습니다.
           </p>
           <a className="more80" href={paths.manage}>위탁운영 범위와 정산 보기</a>

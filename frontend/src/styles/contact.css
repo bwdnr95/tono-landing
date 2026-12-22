@@ -40,6 +40,21 @@
   margin: 0;
   text-wrap: pretty;
 }
+#ownerCall89 {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  margin-top: 8px;
+  min-height: 44px;
+  color: #805541;
+  font-size: clamp(15px, 1.12vw, 18px);
+  font-weight: 570;
+  letter-spacing: -0.025em;
+}
+#ownerCall89 span {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
 .inquiry89 #toggle89 {
   min-height: 44px;
   color: #805541;

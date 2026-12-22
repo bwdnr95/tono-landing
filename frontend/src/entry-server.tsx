@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import App from './App'
-import { findPage, keys, origin, pages, paths, type Page } from './site'
+import { findPage, keys, officialProfiles, origin, pages, paths, type Page } from './site'
 
 const organisation = {
   '@id': origin + '/#organization',
@@ -10,7 +10,20 @@ const organisation = {
   slogan: '좋은 환대를 우연에 맡기지 않습니다.',
   url: origin + '/',
   logo: origin + '/media/tono-logo.png',
+  sameAs: Object.values(officialProfiles),
   telephone: '+82-64-763-9500',
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: '숙소 위탁운영 상담',
+    areaServed: { '@type': 'Country', name: '대한민국' },
+    telephone: '+82-64-763-9500',
+    hoursAvailable: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+      opens: '00:00',
+      closes: '23:59',
+    },
+  },
   email: 'contact@tono-operation.com',
   address: {
     '@type': 'PostalAddress',
@@ -83,9 +96,10 @@ function schema(key: Page) {
         serviceType: serviceNames[key],
         provider: owner,
         ...(key === 'manage' && {
+          areaServed: '제주·부산 중심, 그 밖의 지역은 숙소의 위치와 현장 여건에 따라 협의',
           audience: {
             '@type': 'BusinessAudience',
-            audienceType: '호텔·리조트, 생활숙박시설, 펜션·독채·풀빌라 소유주 및 운영사',
+            audienceType: '호텔·리조트, 생활숙박시설, 펜션·독채·풀빌라 소유주',
           },
           availableChannel: {
             '@type': 'ServiceChannel',
