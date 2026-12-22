@@ -161,6 +161,15 @@ for (const [p, html] of data) {
     test((pension.match(/<figure id="manual-/g) || []).length === 4, 'four rooms')
     test(body.includes('선수금') && body.includes('미수금'), 'existing reservation settlement')
     const topics = JSON.parse(read('src/interactions/topics.json', '.')).manage
+    const scope = body.split('id="scope81"')[1]?.split('</section>')[0]
+    const repair = scope?.match(/<details open[^>]*>([\s\S]*?)<[/]details>/)?.[1]
+    const estimateIntro = scope?.split('<img')[0]
+    for (const term of ['토노오퍼레이션이 여러 업체에서 직접 비교견적을 받아 소유주께 보고', '비용과 일정', '추천안', '진행 여부를 결정'])
+      test(estimateIntro?.includes(term), 'repair decision before the photo ' + term)
+    test(repair?.includes('소유주께 먼저 승인을 받습니다'), 'approval beyond agreed repairs')
+    const repairTopic = '현장 대응과 수선비 승인'
+    test(repair.includes('href="/contact?service=manage&amp;topic=' + repairTopic + '"'), 'repair contact')
+    test(topics.find(([name]) => name === repairTopic)?.[2].includes('직접 비교견적'), 'repair consultation copy')
     for (const [query, topic] of [
       ['제주 호텔 위탁운영', '호텔·리조트 위탁운영'],
       ['제주 펜션 위탁운영', '독채·펜션 위탁운영'],
