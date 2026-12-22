@@ -120,6 +120,21 @@ for (const [p, html] of data) {
         text.includes('예시') && text.includes(amount)), 'label and isolate demo amounts ' + amount)
     test(html.includes('배분 전 금액') && html.includes('실제 지급액'), 'distinguish payouts from demo profit')
   }
+  const subject = graph.find((x) => x['@id'] === url + '#page').mainEntity
+  if (p === '/' || p === '/service/management') {
+    const main = html.split('<main>')[1].split('</main>')[0]
+    const intro = main.split('</section>')[0]
+    const id = p === '/' ? 'owner-visit' : 'onsite-response'
+    const answer = main.split('id="' + id + '"')[1]?.split('</details>')[0]
+    for (const phrase of ['전체 위탁운영', '365일 24시간', '현장 대응']) {
+      test(intro.includes(phrase) && desc.includes(phrase), 'on-site promise in first screen and description: ' + phrase)
+      test(answer?.includes(phrase), 'on-site FAQ: ' + phrase)
+    }
+    test(answer.includes('새벽') && answer.includes('직접 방문'), 'overnight attendance, not just telephone coverage')
+    test(!/현장 출동.{0,50}따라 달라집니다|현장 응대를 어떻게 나눠/.test(main), 'consistent on-site responsibility')
+  }
+  if (subject?.['@type'] === 'Service' && p !== '/service/management')
+    test(!subject.hoursAvailable, 'full management hours must not carry over to other services')
   if (p === '/service/management') {
     const owner = html.split('<template id="owner85">')[1]?.split('</template>')[0]
     const summary = owner?.match(/<img [^>]*data-key="summary"[^>]*>/)?.[0]
@@ -129,7 +144,9 @@ for (const [p, html] of data) {
     test(html.includes('월간 경영보고서 예시'), 'identify the sample hotel report in the title')
     test(html.includes('https://blog.naver.com/tono-operation/224525871722'), 'field guide case study')
     test(!html.includes('사장님'), 'owner terminology')
-    const service = graph.find((x) => x['@id'] === url + '#page').mainEntity
+    const service = subject
+    test(service.serviceType.includes('전체 위탁운영'), 'on-site hours apply only to full management')
+    assert.deepEqual(service.hoursAvailable, hours, 'full management has its own round-the-clock service hours')
     const body = html.split('<main>')[1].split('</main>')[0]
     const heading = body.match(/<h1[^>]*>(.*?)<[/]h1>/)?.[1]
     test(heading?.includes('숙소 위탁운영'), 'management heading')
@@ -179,6 +196,10 @@ for (const [p, html] of data) {
     for (const term of ['토노오퍼레이션이 여러 업체에서 직접 비교견적을 받아 소유주께 보고', '비용과 일정', '추천안', '진행 여부를 결정'])
       test(estimateIntro?.includes(term), 'repair decision before the photo ' + term)
     test(repair?.includes('소유주께 먼저 승인을 받습니다'), 'approval beyond agreed repairs')
+    test(repair.includes('새벽에도 토노가 직접 방문'), 'attendance separate from spending authority')
+    const staff = body.split('id="cleaning-team"')[1]?.split('</details>')[0]
+    test(staff?.includes('토노가 대체 인력을 배치'), 'operator takes responsibility for staffing')
+    test(topics.find(([name]) => name === '위탁운영 가능 지역과 범위')?.[2].includes('계약 전'), 'assess coverage before contracting')
     const repairTopic = '현장 대응과 수선비 승인'
     test(repair.includes('href="/contact?service=manage&amp;topic=' + repairTopic + '"'), 'repair contact')
     test(topics.find(([name]) => name === repairTopic)?.[2].includes('직접 비교견적'), 'repair consultation copy')

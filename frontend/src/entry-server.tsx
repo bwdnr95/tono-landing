@@ -2,6 +2,12 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import App from './App'
 import { findPage, keys, officialProfiles, origin, pages, paths, type Page } from './site'
 
+const allDay = {
+  '@type': 'OpeningHoursSpecification',
+  dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+  opens: '00:00',
+  closes: '23:59',
+}
 const organisation = {
   '@id': origin + '/#organization',
   '@type': 'Organization',
@@ -17,12 +23,7 @@ const organisation = {
     contactType: '숙소 위탁운영 상담',
     areaServed: { '@type': 'Country', name: '대한민국' },
     telephone: '+82-64-763-9500',
-    hoursAvailable: {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-      opens: '00:00',
-      closes: '23:59',
-    },
+    hoursAvailable: allDay,
   },
   email: 'contact@tono-operation.com',
   address: {
@@ -93,10 +94,11 @@ function schema(key: Page) {
         ...subject,
         '@type': 'Service',
         name: serviceNames[key],
-        serviceType: serviceNames[key],
+        serviceType: key === 'manage' ? '숙소 전체 위탁운영' : serviceNames[key],
         provider: owner,
         ...(key === 'manage' && {
-          areaServed: '제주·부산 중심, 그 밖의 지역은 숙소의 위치와 현장 여건에 따라 협의',
+          areaServed: '제주·부산 중심, 그 외 지역은 계약 전 현장 여건을 검토해 전체 위탁운영 가능 여부 확인',
+          hoursAvailable: allDay,
           audience: {
             '@type': 'BusinessAudience',
             audienceType: '호텔·리조트, 생활숙박시설, 펜션·독채·풀빌라 소유주',
