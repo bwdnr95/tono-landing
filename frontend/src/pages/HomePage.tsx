@@ -19,12 +19,12 @@ function Introduction() {
         <div className="direct80" aria-label="사업별 상세">
           <a href={paths.manage}>
             <b>
-              위탁운영
+              전체 위탁운영
               <svg viewBox="0 0 20 20" aria-hidden="true">
                 <path d="m7 3 7 7-7 7" />
               </svg>
             </b>
-            <span>예약부터 청소·정산까지</span>
+            <span>365일 24시간 현장 대응</span>
           </a>
           <a href={paths.tech}>
             <b>
@@ -140,7 +140,7 @@ const services = [
     label: '위탁운영',
     href: paths.manage,
     ...management,
-    description: '객실 판매, 손님 응대, 청소·시설 관리와 정산',
+    description: '객실 판매부터 청소, 24시간 현장 대응과 정산까지',
   },
   {
     label: '예약대행',
@@ -222,19 +222,22 @@ function Services() {
             </svg>
           </a>
         </details>
-        <details>
-          <summary>제주 펜션 위탁운영을 맡기면 현장에 직접 가야 하나요?</summary>
+        <details id="owner-visit" open>
+          <summary>제주 펜션 위탁운영을 맡기면 새벽에도 제가 가야 하나요?</summary>
           <p>
-            전체 위탁운영이라면 입실 때마다 오실 필요가 없습니다. 토노가 손님 응대와 객실 청소, 비품 보충을 맡습니다.
-            일상적인 수선은 미리 정한 범위에서 처리하고 큰 수선과 투자는 소유주와 상의합니다. 소유주는 TONO에서
-            매출과 지출, 지급예정액을 확인할 수 있습니다.
+            아니요. 전체 위탁운영을 맡기시면 토노오퍼레이션이 365일 24시간 손님 응대와 현장 대응을 책임집니다.
+            현장 조치가 필요하면 새벽에도 토노가 직접 방문합니다.
+          </p>
+          <p>
+            일상적인 수선은 미리 정한 범위에서 처리합니다. 큰 수리나 설비 교체는 토노가 직접 비교견적을 받아
+            소유주께 보고드리고, 승인 후 진행합니다. 매출과 지출, 지급예정액은 TONO에서 확인하실 수 있습니다.
           </p>
           <a className="more80" href={paths.manage}>위탁운영 범위와 정산 보기</a>
         </details>
         <details>
           <summary>숙소 위탁운영과 예약대행, TONO 이용은 어떻게 다른가요?</summary>
           <p>
-            전체 위탁운영은 토노가 객실 판매와 예약, 손님 응대부터 청소, 시설 관리, 현장 대응과 정산까지 맡습니다.
+            전체 위탁운영은 토노가 객실 판매와 예약, 손님 응대, 청소와 시설 관리, 24시간 현장 대응과 정산까지 맡습니다.
             예약대행은 토노가 판매와 예약을 맡고 숙소의 기존 팀이 청소와 현장 대응을 담당합니다.
             프로그램 TONO만 도입하면 예약과 현장 업무 모두 숙소에서 직접 운영합니다.
           </p>
