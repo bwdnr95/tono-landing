@@ -524,8 +524,10 @@ function DailyWorkflow() {
               <div>
                 <b>토노에서</b>
                 <p>
-                  예약에 등록한 객실 요금 24만 원과 바비큐 3만 원을 합쳐 27만 원입니다. 정산 내역에서 총액과
-                  그 안에 포함된 부대서비스 금액을 같이 봅니다.
+                  <span data-nosnippet="">
+                    이 예약 예시의 총액 27만 원에는 객실 요금 24만 원과 바비큐 요금 3만 원이 포함됩니다.
+                  </span>{' '}
+                  정산 내역에서 총액과 부대서비스 금액을 함께 확인합니다.
                 </p>
               </div>
             </div>
@@ -927,7 +929,7 @@ function FeatureGuide() {
             </div>
             <div className="under60">
               <button data-viewer="rates">
-                채널 요금표 <span aria-hidden="true">↗</span>
+                채널 요금표 예시 <span aria-hidden="true">↗</span>
               </button>
             </div>
             <p className="cond60">연동 가능한 채널과 변경할 수 있는 항목은 도입 전에 확인합니다.</p>
@@ -1247,8 +1249,10 @@ function FeatureGuide() {
               <p className="eyeline60">매출 분석</p>
               <h4>이번 주 예약 중 취소된 금액은요?</h4>
               <p className="ex60">
-                예약을 받은 날과 입실할 날을 구분해 조회합니다. 예시에서는 예약 640만 원 중 40만 원이 취소돼
-                600만 원이 남았습니다. 판매한 숙박일 수와 1박 평균 판매가도 비교합니다.
+                <span data-nosnippet="">
+                  아래 예시에서는 이번 주 예약 640만 원 중 40만 원이 취소돼 600만 원이 남았습니다.
+                </span>{' '}
+                예약을 받은 날과 입실일을 구분해 판매한 숙박일 수와 1박 평균 판매가를 비교합니다.
               </p>
             </div>
             <div className="snap60">
@@ -1270,7 +1274,7 @@ function FeatureGuide() {
             </div>
             <div className="under60">
               <button data-viewer="sales">
-                매출 분석 <span aria-hidden="true">↗</span>
+                매출 분석 예시 <span aria-hidden="true">↗</span>
               </button>
             </div>
             <p className="cond60">
@@ -1308,8 +1312,8 @@ function FeatureGuide() {
               <p className="eyeline60">소유주별 정산</p>
               <h4>이번 달 소유주 몫을 어떻게 설명할까요?</h4>
               <p className="ex60">
-                숙박 매출에서 뺀 비용과 별도로 조정한 금액을 항목별로 확인합니다. 소유주별 정산 내역을
-                검토하고 월 정산 보고서를 PDF로 내려받습니다.
+                아래 예시의 ‘순수익’은 매출에 조정 내역과 비용을 반영한 배분 전 금액입니다.
+                소유주별 정산 내역을 확인하고 월 정산 보고서를 PDF로 내려받습니다.
               </p>
             </div>
             <div className="snap60">
@@ -1331,11 +1335,11 @@ function FeatureGuide() {
             </div>
             <div className="under60">
               <button data-viewer="money">
-                정산 내역 <span aria-hidden="true">↗</span>
+                정산 내역 예시 <span aria-hidden="true">↗</span>
               </button>
             </div>
             <p className="cond60">
-              배분 기준과 정산서 양식은 숙소별로 검토합니다. 별도 개발이 필요한 경우 범위를 협의합니다.
+              실제 지급액은 계약상 배분 기준과 환급 내역에 따라 달라집니다. 정산서 양식과 별도 개발 범위는 숙소별로 협의합니다.
             </p>
             <a
               className="read itemask"
