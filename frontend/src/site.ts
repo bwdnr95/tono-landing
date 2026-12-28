@@ -2,6 +2,7 @@ export const origin = 'https://www.tono-operation.com'
 export const officialProfiles = {
   blog: 'https://blog.naver.com/tono-operation',
   instagram: 'https://www.instagram.com/tono_operation/',
+  daangn: 'https://www.daangn.com/kr/local-profile/%ED%86%A0%EB%85%B8-%EC%98%A4%ED%8D%BC%EB%A0%88%EC%9D%B4%EC%85%98-tono-operation-zrt6dmhfse5x/',
   place: 'https://map.naver.com/p/entry/place/2040180120',
   googleMaps: 'https://www.google.com/maps/place/TONO+OPERATION+(%ED%86%A0%EB%85%B8%EC%98%A4%ED%8D%BC%EB%A0%88%EC%9D%B4%EC%85%98)/data=!4m2!3m1!1s0x0:0x20cfaa37abdf3b38',
 } as const
