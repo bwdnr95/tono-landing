@@ -44,7 +44,7 @@ export default function Footer({ page }: { page: Page }) {
               <a href="tel:0647639500">위탁운영 전화 상담 064-763-9500 · 24시간</a>
               <a href="mailto:contact@tono-operation.com">contact@tono-operation.com</a>
             </div>
-            <div className="business-row">
+            <div className="business-row channels">
               <a href="https://pf.kakao.com/_XWJxkn/chat" target="_blank" rel="noopener noreferrer">
                 카카오톡 상담 ↗
               </a>
@@ -53,6 +53,9 @@ export default function Footer({ page }: { page: Page }) {
               </a>
               <a href={officialProfiles.instagram} target="_blank" rel="noopener noreferrer">
                 인스타그램 ↗
+              </a>
+              <a href={officialProfiles.daangn} target="_blank" rel="noopener noreferrer">
+                당근 ↗
               </a>
             </div>
           </div>

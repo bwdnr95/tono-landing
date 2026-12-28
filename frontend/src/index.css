@@ -55,6 +55,12 @@
     justify-content: flex-end;
   }
 }
+.business-info a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+}
 .business-info a:hover,
 .history-note a:hover {
   text-decoration: underline;
@@ -94,10 +100,8 @@
   .business-row span:last-child {
     flex-basis: 100%;
   }
-  .business-info a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 28px;
+  .business-row.channels {
+    column-gap: clamp(6px, 12vw - 32px, 14px);
   }
 }
 @media (prefers-reduced-motion: reduce) {

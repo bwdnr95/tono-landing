@@ -91,8 +91,10 @@ for (const [p, html] of data) {
   const hours = support.hoursAvailable
   test(new Set(hours.dayOfWeek).size === 7 && hours.opens === '00:00' && hours.closes === '23:59', 'consultation hours')
   const blog = 'https://blog.naver.com/tono-operation'
+  const daangn = 'https://www.daangn.com/kr/local-profile/%ED%86%A0%EB%85%B8-%EC%98%A4%ED%8D%BC%EB%A0%88%EC%9D%B4%EC%85%98-tono-operation-zrt6dmhfse5x/'
+  test(footer?.includes('href="' + daangn + '"'), 'official Daangn link')
   test(footer?.includes('href="' + blog + '"'), 'official blog link')
-  for (const profile of [blog, 'https://www.instagram.com/tono_operation/', 'https://map.naver.com/p/entry/place/2040180120']) {
+  for (const profile of [blog, daangn, 'https://www.instagram.com/tono_operation/', 'https://map.naver.com/p/entry/place/2040180120']) {
     test(company?.sameAs?.includes(profile), 'organization profile ' + profile)
   }
   test(
